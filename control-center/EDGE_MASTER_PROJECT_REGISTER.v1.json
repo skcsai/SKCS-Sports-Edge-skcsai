@@ -4340,18 +4340,26 @@
         "Retrying ambiguous claims can duplicate paid calls."
       ],
       "recommended_order": 64,
-      "next_action": "Derive and validate exact worldwide team+league+season plan with zero provider calls.",
+      "next_action": "Continue the dedicated DATA-CTX-010 Team Statistics runner under the exact shared daily allocation; on safe quota stop resume after provider-day reset; then audit and close only when all 231,203 requests are accounted for.",
       "owner_note": "Stephen authorized DATA-CTX-010 on 2026-11-21; 60000/day is shared across the DATA-CTX mega-project.",
       "last_updated": "2026-11-21",
       "governed_by_control_task_id": "DATA-CTX-010",
       "current_evidence": [
         "DATA-CTX-009 closed before DATA-CTX-010 opened.",
         "GET /teams/statistics requires league, season and team; date is excluded for full-season historical backfill.",
-        "No DATA-CTX-010 paid calls before plan validation.",
-        "The 60000/day limit applies to the whole DATA-CTX mega-project, not per mini-project."
+        "The 60000/day limit applies to the whole DATA-CTX mega-project, not per mini-project.",
+        "Immutable DATA-CTX-010 plan completed with zero provider calls: 231,203 exact team+league+season requests derived from 8,817 closed DATA-CTX-005 league-season requests and 231,203 stored team observations.",
+        "Exact plan ID: 67ad3f073fef66c982df80042652d2acf8594809e996ddd0e35affb6a075afb0; requests SHA-256: 04d4523e993786a5aa69f0026db33a0b75e9887b16f9f0ead24901b30e8a2567.",
+        "Plan manifest: FootballContext/v1/football/catalogues/api-sports/team-statistics/backfill-v1/plans/67ad3f073fef66c982df80042652d2acf8594809e996ddd0e35affb6a075afb0/manifest.json.",
+        "Production collector image: acrskcsnscs020zan1.azurecr.io/skcs-data-ctx-010@sha256:630d5c39c3051b62a9df43acf448c46f8361689c5ea9cc64d70f2487555795b0; embedded self-test 4/4 PASS.",
+        "Production canary completed with exactly one paid /teams/statistics call and raw-first/normalized/manifest evidence.",
+        "Wave 0 is complete: 1,280/231,203 requests accounted for; wave receipt complete; no duplicate call needed for the canary request.",
+        "Dedicated manual runner caj-skcs-data-ctx-010-team-stats created with 15,000-second timeout, retry limit 0, immutable collector image, managed identity, ACR identity and Key Vault api-sports-key secret. Persistent Scout job caj-skcs-nscs020-pl-daily remains separate.",
+        "At the last shared-budget checkpoint, total DATA-CTX paid data calls for the provider day were 4,730/60,000, leaving 55,270 for the active DATA-CTX-010 run."
       ],
       "open_gaps": [
-        "Exact request count and immutable plan digest not yet fixed."
+        "Production collection remains in progress against 231,203 planned requests under the shared 60,000/day DATA-CTX ceiling.",
+        "Whole-plan audit, unresolved-claim reconciliation, closure evidence and formal DONE/startable=false remain pending."
       ],
       "workstream": "Scout football context acquisition"
     }
