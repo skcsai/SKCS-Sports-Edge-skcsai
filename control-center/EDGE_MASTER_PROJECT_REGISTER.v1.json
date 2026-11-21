@@ -4,7 +4,7 @@
   "generated_at": "2026-07-05",
   "source_ledger": "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json",
   "project_policy": "The Master Project Register owns project/workstream truth. Exact project_id to ledger.task_id overlaps must mirror canonical Control Center sequencing state. Files are assets, not automatically projects.",
-  "project_count": 63,
+  "project_count": 64,
   "projects": [
     {
       "project_id": "ECC-001",
@@ -4289,6 +4289,70 @@
         "Closure execution reported status CLOSED_WITH_GOVERNED_EXCEPTION with provider_calls=0; Control Center records this completed mini-project as DONE and startable=false."
       ],
       "open_gaps": [],
+      "workstream": "Scout football context acquisition"
+    },
+    {
+      "project_id": "DATA-CTX-010",
+      "project_name": "API-SPORTS Team Statistics Catalogue",
+      "category": "Scout football context acquisition",
+      "description": "Worldwide API-Sports Team Statistics catalogue using exact governed team + league + season identities from closed DATA-CTX evidence; raw-first, no duplicate paid calls.",
+      "why_it_matters": "Team-level competition-season performance context is required before deeper fixture and player context.",
+      "current_status": "IN_PROGRESS",
+      "priority": "high",
+      "startable": true,
+      "blocked_by": [],
+      "blocks": [],
+      "affected_layers": [
+        "scout",
+        "football-context",
+        "azure-storage",
+        "governance"
+      ],
+      "related_tasks": [
+        "DATA-CTX-010"
+      ],
+      "related_contracts": [],
+      "related_files": [
+        "control-center/EDGE_MASTER_PROJECT_REGISTER.v1.json",
+        "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json"
+      ],
+      "related_tables": [],
+      "known_issues": [],
+      "required_decisions": [
+        "Fix exact request count and plan digest before paid collection."
+      ],
+      "completion_definition": "Exact immutable request plan fixed; every planned request accounted for by completion manifest or governed exception; raw archived before normalization; 60000/day DATA-CTX ceiling respected; whole-plan audit passes; Control Center DONE and startable=false.",
+      "proof_required": [
+        "Exact team+league+season plan count and digest",
+        "Worldwide governed scope",
+        "Raw-first archive",
+        "No duplicate paid calls",
+        "60000/day DATA-CTX hard ceiling",
+        "12000/day Scout allowance protected",
+        "3000/day reserve protected",
+        "1.5-second pacing and 50-minute reserve",
+        "Whole-plan audit",
+        "Persistent Scout job unchanged"
+      ],
+      "risks_if_ignored": [
+        "Unproven combinations waste calls.",
+        "Exceeding 60000/day consumes protected capacity.",
+        "Retrying ambiguous claims can duplicate paid calls."
+      ],
+      "recommended_order": 64,
+      "next_action": "Derive and validate exact worldwide team+league+season plan with zero provider calls.",
+      "owner_note": "Stephen authorized DATA-CTX-010 on 2026-11-21; 60000/day is shared across the DATA-CTX mega-project.",
+      "last_updated": "2026-11-21",
+      "governed_by_control_task_id": "DATA-CTX-010",
+      "current_evidence": [
+        "DATA-CTX-009 closed before DATA-CTX-010 opened.",
+        "GET /teams/statistics requires league, season and team; date is excluded for full-season historical backfill.",
+        "No DATA-CTX-010 paid calls before plan validation.",
+        "The 60000/day limit applies to the whole DATA-CTX mega-project, not per mini-project."
+      ],
+      "open_gaps": [
+        "Exact request count and immutable plan digest not yet fixed."
+      ],
       "workstream": "Scout football context acquisition"
     }
   ]
