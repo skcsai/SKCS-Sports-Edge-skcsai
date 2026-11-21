@@ -4,7 +4,7 @@
   "generated_at": "2026-07-05",
   "source_ledger": "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json",
   "project_policy": "The Master Project Register owns project/workstream truth. Exact project_id to ledger.task_id overlaps must mirror canonical Control Center sequencing state. Files are assets, not automatically projects.",
-  "project_count": 62,
+  "project_count": 63,
   "projects": [
     {
       "project_id": "ECC-001",
@@ -4226,6 +4226,70 @@
         "Eight fixtures retain truthful evidence-depth gaps: seven lack only goalkeeper-saves; one additionally lacks corners/cards market families because its recent sample is below the minimum event-history gate."
       ],
       "workstream": "Football public-readiness markets"
+    },
+    {
+      "project_id": "DATA-CTX-009",
+      "project_name": "API-SPORTS Standings Catalogue",
+      "category": "Scout football context acquisition",
+      "description": "Collect, raw-first archive, normalize and govern worldwide API-Sports Standings for every supported league-season pair derived from the DATA-CTX league/season catalogue, with no-duplicate-call protection and immutable exception evidence.",
+      "why_it_matters": "Standings are a core team/competition context input. The catalogue must be complete, provenance-preserving and safe against duplicate paid provider calls before downstream context collection continues.",
+      "current_status": "DONE",
+      "priority": "critical",
+      "startable": false,
+      "blocked_by": [],
+      "blocks": [],
+      "affected_layers": [
+        "scout",
+        "football-context",
+        "azure-storage",
+        "governance"
+      ],
+      "related_tasks": [
+        "DATA-CTX-009"
+      ],
+      "related_contracts": [],
+      "related_files": [
+        "control-center/DATA-CTX-009_API_SPORTS_STANDINGS_CATALOGUE_CLOSEOUT.v1.md",
+        "control-center/EDGE_MASTER_PROJECT_REGISTER.v1.json",
+        "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json"
+      ],
+      "related_tables": [],
+      "known_issues": [
+        "Index 647 remains intentionally unresolved at provider-data level because a prior claim exists without archived raw and historical evidence cannot prove whether that provider call occurred. It is permanently governed as no automatic retry."
+      ],
+      "required_decisions": [],
+      "completion_definition": "Every one of the 5,611 supported Standings plan requests is accounted for by either a valid completion manifest or a verified governed unresolved no-retry exception; no provider data is fabricated; closure evidence exists; project status is DONE and startable=false.",
+      "proof_required": [
+        "5,611 supported requests accounted for",
+        "5,610 valid completion manifests",
+        "One verified governed exception for index 647",
+        "Zero duplicate calls for archived-raw recovery",
+        "No fabricated provider data",
+        "Azure closure manifest and governed exception verified",
+        "Control Center status DONE and startable=false"
+      ],
+      "risks_if_ignored": [
+        "Retrying index 647 could duplicate a paid provider call.",
+        "Dropping provider season/null anomalies would falsify source provenance.",
+        "Starting the next DATA-CTX dataset before formal closeout would break one-project-at-a-time governance."
+      ],
+      "recommended_order": 63,
+      "next_action": "CLOSED. Preserve the immutable closure evidence and do not automatically restart DATA-CTX-009. The next DATA-CTX mini-project must be separately opened under the 60,000-call active DATA-CTX allocation.",
+      "owner_note": "Stephen authorized completion of DATA-CTX-009 under the governed 75,000/day split: 12,000 Scout production, 60,000 active DATA-CTX, 3,000 reserve.",
+      "last_updated": "2026-11-21",
+      "governed_by_control_task_id": "DATA-CTX-009",
+      "current_evidence": [
+        "Azure closure manifest is created and verified at FootballContext/v1/football/catalogues/api-sports/standings/backfill-v1/plans/b30364c35cef5916863271fc0e550a9b74af8e78e3f9e31cbae64af420a82626/closure/manifest.json.",
+        "Whole plan accounting is 5,611/5,611 (100%): 5,610 valid completion manifests plus one governed unresolved no-retry exception at index 647.",
+        "Provider-data completion is 99.9822%; index 647 is league-94-season-2022 with a claim at 2026-11-20T14:04:54.574Z but no raw, normalized payload or completion manifest. Duplicate-call safety cannot be proven, so automatic retry is forbidden.",
+        "Governed exception evidence is created and verified at FootballContext/v1/football/catalogues/api-sports/standings/backfill-v1/plans/b30364c35cef5916863271fc0e550a9b74af8e78e3f9e31cbae64af420a82626/closure/governed-exceptions/index-000647.json.",
+        "Archived raw recovery for request indexes 2123, 2124, 2125 and 3523 required zero new provider calls; provider season/null anomalies are preserved and flagged rather than rewritten.",
+        "Gap indexes 2126-2259 completed with 134 provider calls and zero provider errors; indexes 3380-3522 and 3523-3539 were verified complete with zero additional provider calls.",
+        "Quota governance is fixed at 75,000 API-Sports calls/day: 12,000 Scout five-minute production, 60,000 active DATA-CTX, and 3,000 protected global reserve.",
+        "Closure execution reported status CLOSED_WITH_GOVERNED_EXCEPTION with provider_calls=0; Control Center records this completed mini-project as DONE and startable=false."
+      ],
+      "open_gaps": [],
+      "workstream": "Scout football context acquisition"
     }
   ]
 }
