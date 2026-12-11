@@ -64,6 +64,7 @@ A repository file is an asset. It is not automatically a project.
 | ESEC-001-I4 | Production Secret Provisioning and Rotation Proof | Subscriber and Security Boundary | TESTED | critical | ESEC-001-I4 | CLOSED / HOLD. Seven credentials provisioned securely; temporary write role revoked; cron-secret and skcs-refresh-key explicitly blocked; RLS separate; no deployment or Stage B. |
 | ESEC-001-I5 | Azure Scheduler and Refresh Credential Boundary Resolution | Subscriber and Security Boundary | TESTED | critical | ESEC-001-I5 | CLOSED / HOLD. Azure uses ADMIN_API_KEY for refresh/operator auth; Azure-only cron-secret created securely; temporary write role revoked; RLS remains separate; no deployment or Stage B. |
 | ESEC-001-I6 | RLS-001 Server-Only Table Boundary and Privilege Hardening | Subscriber and Security Boundary | TESTED | critical | ESEC-001-I6 | CLOSED / HOLD — source hardening proven; live migration apply deferred to next authorized active database target; no Supabase restore or Stage B. |
+| EDGE-FOOTBALL-BIBLE-002 | New Football Bible v2 - Edge Countdown and Publication | Unified Sports Intelligence Lifecycle | PROPOSED | high | EDGE-FOOTBALL-BIBLE-002 | Local Step 1 candidate and review; no deployment, no activation; no Step 2 or Step 3. |
 
 ## SOCCER-WEB-001 — TESTED
 

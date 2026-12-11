@@ -464,3 +464,10 @@ Remaining scope before formal closure:
 - Keep sparse evidence fail-closed.
 
 Next action: Remain inside SOCCER-MARKETS-001. Treat W7 Same Match 4/6/8 as the live customer checkpoint. Continue cataloguing and modelling the additional builder families identified by the owner benchmark across Secondary/Same Match candidate eligibility before formal closure; preserve fail-closed player/current-lineup and sparse-evidence gates.
+
+## EDGE-FOOTBALL-BIBLE-002 — New Football Bible v2 - Edge Countdown and Publication
+
+Status: PROPOSED
+Governed by: EDGE-FOOTBALL-BIBLE-002
+Blocked by: SEM-GOV-001D-UI2
+Blocks: none

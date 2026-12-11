@@ -4071,6 +4071,44 @@
       "next_action": "Remain inside SOCCER-MARKETS-001. Treat W7 Same Match 4/6/8 as the live customer checkpoint. Continue cataloguing and modelling the additional builder families identified by the owner benchmark across Secondary/Same Match candidate eligibility before formal closure; preserve fail-closed player/current-lineup and sparse-evidence gates.",
       "owner_note": "Stephen explicitly instructed SKCS to treat each market family as a whole rather than only the examples raised in conversation.",
       "last_updated": "2026-11-12"
+    },
+    {
+      "task_id": "EDGE-FOOTBALL-BIBLE-002",
+      "task_name": "New Football Bible v2 - Edge Countdown and Publication",
+      "workstream": "Unified Sports Intelligence Lifecycle",
+      "description": "Edge owns football countdown, forecasts, C01-C16 and publication. Shared rulebook: SKCS-New-Bible-v2-Full-Presentation.pdf, 11 December 2026. Companion Scout record CC-FOOTBALL-BIBLE-002 owns evidence and N01-N12 news. No Azure collectors, saved predictions or grades may be changed.",
+      "status": "PROPOSED",
+      "priority": "high",
+      "startable": false,
+      "blocked_by": [
+        "SEM-GOV-001D-UI2"
+      ],
+      "blocks": [],
+      "affected_layers": [
+        "governance",
+        "lifecycle",
+        "frontend",
+        "publication"
+      ],
+      "related_contracts": [
+        "SEM-GOV-001A"
+      ],
+      "affected_files": [],
+      "affected_tables": [],
+      "completion_definition": "Correct local countdown and cutoff, stale card protection, verified health counters, and proof of saved forecast and grade preservation; C01-C16 enforcement and N01-N12 wiring remain separately gated.",
+      "proof_required": [
+        "Offline boundary and immutability tests; local Match Hub stage tests; post-deploy health proof only after separate deployment authorisation.",
+        "C01-C16 shadow report requires owner review before enforcement."
+      ],
+      "current_evidence": [
+        "New Bible v2 rules locked in on 11 December 2026. Registration only."
+      ],
+      "open_gaps": [
+        "Verify approved fixture-local timezone provenance in the actual publication feed."
+      ],
+      "next_action": "Local Step 1 candidate and review; no deployment, no activation; no Step 2 or Step 3.",
+      "owner_note": "Stephen Fynn / Edge forecasting and publication",
+      "last_updated": "2026-12-11"
     }
   ]
 }

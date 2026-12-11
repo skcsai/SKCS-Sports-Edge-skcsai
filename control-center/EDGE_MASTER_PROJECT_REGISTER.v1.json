@@ -4,7 +4,7 @@
   "generated_at": "2026-07-05",
   "source_ledger": "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json",
   "project_policy": "The Master Project Register owns project/workstream truth. Exact project_id to ledger.task_id overlaps must mirror canonical Control Center sequencing state. Files are assets, not automatically projects.",
-  "project_count": 62,
+  "project_count": 63,
   "projects": [
     {
       "project_id": "ECC-001",
@@ -4223,6 +4223,53 @@
         "Eight fixtures retain truthful evidence-depth gaps: seven lack only goalkeeper-saves; one additionally lacks corners/cards market families because its recent sample is below the minimum event-history gate."
       ],
       "workstream": "Football public-readiness markets"
+    },
+    {
+      "project_id": "EDGE-FOOTBALL-BIBLE-002",
+      "project_name": "New Football Bible v2 - Edge Countdown and Publication",
+      "category": "Unified Sports Intelligence Lifecycle",
+      "description": "Edge owns football countdown, forecasts, C01-C16 and publication. Shared rulebook: SKCS-New-Bible-v2-Full-Presentation.pdf, 11 December 2026. Companion Scout record CC-FOOTBALL-BIBLE-002 owns evidence and N01-N12 news. No Azure collectors, saved predictions or grades may be changed.",
+      "why_it_matters": "Governed Edge work must remain visible to Control Center sequencing.",
+      "current_status": "PROPOSED",
+      "priority": "high",
+      "blocked_by": [
+        "SEM-GOV-001D-UI2"
+      ],
+      "blocks": [],
+      "affected_layers": [
+        "governance",
+        "lifecycle",
+        "frontend",
+        "publication"
+      ],
+      "related_tasks": [
+        "EDGE-FOOTBALL-BIBLE-002"
+      ],
+      "related_contracts": [
+        "SEM-GOV-001A"
+      ],
+      "related_files": [],
+      "related_tables": [],
+      "known_issues": [],
+      "required_decisions": [],
+      "completion_definition": "Correct local countdown and cutoff, stale card protection, verified health counters, and proof of saved forecast and grade preservation; C01-C16 enforcement and N01-N12 wiring remain separately gated.",
+      "proof_required": [
+        "Offline boundary and immutability tests; local Match Hub stage tests; post-deploy health proof only after separate deployment authorisation.",
+        "C01-C16 shadow report requires owner review before enforcement."
+      ],
+      "risks_if_ignored": [
+        "Hidden Edge work",
+        "Control Center sequencing bypass"
+      ],
+      "recommended_order": 63,
+      "next_action": "Local Step 1 candidate and review; no deployment, no activation; no Step 2 or Step 3.",
+      "owner_note": "Bootstrapped from the canonical Edge Control Center ledger. Exact task-ID overlaps mirror ledger sequencing state.",
+      "last_updated": "2026-12-11",
+      "governed_by_control_task_id": "EDGE-FOOTBALL-BIBLE-002",
+      "current_evidence": [
+        "New Bible v2 rules locked in on 11 December 2026. Registration only."
+      ],
+      "startable": false
     }
   ]
 }
