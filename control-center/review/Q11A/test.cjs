@@ -1,0 +1,25 @@
+const {q11aRoute}=require('./q11a.cjs');
+const assert=require('node:assert/strict');
+let f={fixture_id:'a',provider_fixture_id:45,home_team_id:2,away_team_id:3,home_team:'A',away_team:'B',competition_id:9,provider_status:'NS',schedule_details_observed_at:'2026-01-02T00:00:00Z',kickoff_at:'2026-01-05T00:00:00.000Z'};
+const day={day:3},now=Date.parse('2026-01-03T00:00:00Z');
+let r={schema:'scout-pair-review-v1',fixture_id:'a',home_id:3,away_id:2,identity_verified:true,format:'competitive',scope:'2024-25',reference:'sample',as_of:f.schedule_details_observed_at,expires_at:f.kickoff_at,kickoff:f.kickoff_at,revision:f.schedule_details_observed_at,complete:true,search_success:true,count:0,open_gaps:false,matches:[]};
+let m={id:40,verified:true,format:'competitive',status:'AET',home_id:3,away_id:2,finished_at:'2025-12-30T00:00:00Z'};
+let n=0;function check(expected,rr=r,ff=f,s=day){let x=q11aRoute(ff,s,now,rr);assert.equal(x.reason,expected);n++}
+check('FIRST_IN_SCOPE');check('HISTORY_UNKNOWN',null);
+for(let patch of [{count:1},{complete:false},{open_gaps:true},{search_success:false},{disputed:true},{home_id:8},{revision:'bad'},{expires_at:r.as_of},{matches:[null],count:1}])check('HISTORY_UNKNOWN',{...r,...patch});
+check('PRIOR_MEETING',{...r,count:1,matches:[m]});
+let fr={...r,count:1,matches:[{...m,format:'friendly'}]};
+check('FIRST_COMPETITIVE_IN_SCOPE',fr);check('PRIOR_MEETING',{...fr,format:'friendly'});
+check('CHECK_FIXTURE',r,{...f,away_team:'TBD'});check('KEEP_RECORD',r,{...f,locked:true});check('STAGING',r,f,{day:9});
+check('HISTORY_UNKNOWN',{...r,count:1,matches:[{...m,id:45}]});
+console.log(n,'checks passed');
+check('KEEP_RECORD',r,f,{...day,state:'DECISION'});
+check('HISTORY_UNKNOWN',{...r,count:1,matches:[{...m,status:'CANC'}]});
+check('HISTORY_UNKNOWN',{...r,count:1,matches:[{...m,finished_at:f.kickoff_at}]});
+check('HISTORY_UNKNOWN',{...r,count:1,matches:[{...m,away_id:4}]});
+check('CHECK_FIXTURE',r,{...f,home_team_id:3});
+check('HISTORY_UNKNOWN',{...r,fixture_id:'other'});
+check('CHECK_FIXTURE',r,{...f,home_team:' '});
+check('FIRST_IN_SCOPE',r,{...f,home_team_id:3,away_team_id:2});
+assert.equal(n,26);
+console.log(n,'total checks passed');
