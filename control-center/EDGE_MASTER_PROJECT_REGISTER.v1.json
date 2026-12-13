@@ -4262,7 +4262,7 @@
         "Control Center sequencing bypass"
       ],
       "recommended_order": 63,
-      "next_action": "Keep the verified Match Hub display live. Next, verify persisted daily reviews and the conditional Day 1 venue wording end to end before enabling automatic final publication. C01–C16 enforcement and N01–N12 news activation stay separately gated.",
+      "next_action": "Activate Q11A routing with identity-bound Scout history receipts and verify live decisions. Keep the verified Match Hub display. Verify persisted daily reviews and conditional Day 1 venue wording before automatic final publication. C01-C16 and N01-N12 remain separately gated.",
       "owner_note": "Bootstrapped from the canonical Edge Control Center ledger. Exact task-ID overlaps mirror ledger sequencing state.",
       "last_updated": "2026-12-13",
       "governed_by_control_task_id": "EDGE-FOOTBALL-BIBLE-002",
@@ -4272,7 +4272,9 @@
         "2026-12-13 — Venue mappings were verified separately; a club’s usual home ground is not confirmation of the venue for a specific fixture.",
         "2026-12-13 — Owner decision: show a normal home-ground assumption as unconfirmed throughout the countdown while Scout checks for updates. If another ground is confirmed, reassess venue-dependent inputs. When still unconfirmed on Day 1, a forecast may be published conditionally after the other final checks: “The venue hasn’t been confirmed. This forecast assumes the match is played at the home team’s usual stadium.” A provisional venue never certifies an exact kickoff instant, fixture status or venue timezone. Do not publish early or retrospectively rewrite sealed outcomes.",
         "2026-12-13 — The daily review journal passed local tests only. Persisted day-by-day updates, automatic Day 1 decisions, C01–C16 enforcement and N01–N12 activation remain pending. Q11A first-meeting work is a validation proposal, not a model change.",
-        "2026-12-13 — No reset of saved predictions or grades. The display milestone does not establish operation of the full countdown or automatic final publication."
+        "2026-12-13 — No reset of saved predictions or grades. The display milestone does not establish operation of the full countdown or automatic final publication.",
+        "2026-12-13 | Q11A R2 first-meeting routing approved by Stephen for activation under Q11. SKCS-Bible-V2-Q11A-Trigger-and-Rules.pdf, questions 01-30. Companion CC-FOOTBALL-BIBLE-002. At Day 8 admission or late confirmation verify IDs, format and clock. A prior competitive game across competitions goes to Q11. For a friendly any qualifying played meeting suffices. A complete, verified scoped zero opens Q11A. Friendly-only history for a competitive match opens first competitive in scope. Missing, stale or failed searches open history unknown, never first ever. Recheck changes before lock. Keep private and sealed records protected.",
+        "Q11A offline routing verified against 6,789 archived rows. No probability changes. Before rollout verify independent evidence, comparisons, continuity, workload, common opponents and outcome-specific holds. No model promotion or automatic publication. Existing C01-C16 and N01-N12 gates remain."
       ],
       "startable": false
     }
