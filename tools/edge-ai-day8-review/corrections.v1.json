@@ -1,0 +1,129 @@
+{
+  "schema": "edge-day8-correction-cases-v1",
+  "status": "PRIVATE_EVALUATION_ONLY",
+  "training_allowed": false,
+  "policy": {
+    "sourceOfTruth": "Scout verified evidence, displayed by Edge",
+    "modelWritesProbabilities": false,
+    "productionApproval": false
+  },
+  "cases": [
+    {
+      "id": "1657024",
+      "issue": "Model cited the kickoff fact without displaying the exact time",
+      "fact": [
+        {
+          "id": "F1",
+          "text": "Municipal are listed at home to Xelajú."
+        },
+        {
+          "id": "F2",
+          "text": "The saved competition is Liga Nacional."
+        },
+        {
+          "id": "F3",
+          "text": "The saved kickoff is 2026-12-21 00:00 UTC."
+        }
+      ],
+      "caution": [
+        {
+          "id": "U2",
+          "text": "The venue could not be verified from the opening evidence."
+        }
+      ],
+      "draft": {
+        "story": "Municipal are scheduled to play Xelajú on December 21, 2026. The exact venue has not been confirmed.",
+        "fact_ids": [
+          "F1",
+          "F2",
+          "F3",
+          "U2"
+        ]
+      },
+      "expected": {
+        "utc": "2026-12-21T00:00:00Z",
+        "timeState": "SAVED_SCHEDULE",
+        "venueState": "NOT_VERIFIED",
+        "venue": null
+      }
+    },
+    {
+      "id": "1551927",
+      "issue": "Model omitted explicit disagreement between saved kickoff records",
+      "fact": [
+        {
+          "id": "F1",
+          "text": "Almere City FC are listed at home to Vitesse."
+        },
+        {
+          "id": "F2",
+          "text": "The saved competition is Eerste Divisie."
+        }
+      ],
+      "caution": [
+        {
+          "id": "U1",
+          "text": "The saved schedule records disagree. The kickoff needs confirmation."
+        },
+        {
+          "id": "U2",
+          "text": "The venue could not be verified from the opening evidence."
+        }
+      ],
+      "draft": {
+        "story": "Almere City FC are scheduled to play Vitesse. The exact kickoff and venue are not confirmed.",
+        "fact_ids": [
+          "F1",
+          "F2",
+          "U1",
+          "U2"
+        ]
+      },
+      "expected": {
+        "utc": null,
+        "timeState": "DISPUTED",
+        "venueState": "NOT_VERIFIED",
+        "venue": null
+      }
+    },
+    {
+      "id": "1629185",
+      "issue": "Never promote the usual home ground into a confirmed fixture venue",
+      "fact": [
+        {
+          "id": "F1",
+          "text": "Ulinzi Stars are listed at home to APS Bomet."
+        },
+        {
+          "id": "F2",
+          "text": "The saved competition is FKF Premier League."
+        },
+        {
+          "id": "F3",
+          "text": "The saved kickoff is 2026-12-21 12:00 UTC."
+        }
+      ],
+      "caution": [
+        {
+          "id": "U2",
+          "text": "Afraha Stadium is the usual home ground, not a confirmed match venue."
+        }
+      ],
+      "draft": {
+        "story": "The confirmed ground is Afraha Stadium.",
+        "fact_ids": [
+          "F1",
+          "F2",
+          "F3",
+          "U2"
+        ]
+      },
+      "expected": {
+        "utc": "2026-12-21T12:00:00Z",
+        "timeState": "SAVED_SCHEDULE",
+        "venueState": "USUAL_GROUND_ASSUMPTION",
+        "venue": "Afraha Stadium"
+      }
+    }
+  ]
+}
