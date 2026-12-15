@@ -1,0 +1,82 @@
+{
+  "version": "football-bible-v2/day8-handoff-v1",
+  "day": 8,
+  "questions": {
+    "Q01": {
+      "question": "Is this the right fixture, with the correct teams, league, season, round, kickoff and status?",
+      "what_if": "Two feeds disagree on the time or one lists a rescheduled version.",
+      "worst_case": "History or the prediction binds to a different fixture, or a pre-match prediction is saved after play starts.",
+      "rule": "Compare stable IDs, participants, competition and schedule revisions; verify actual kickoff status. Hold every affected outcome until identity and pre-match status agree."
+    },
+    "Q02": {
+      "question": "Is the home side at its usual ground, a different ground or a neutral venue?",
+      "what_if": "The nominal host plays at a borrowed ground.",
+      "worst_case": "Edge assigns venue-specific history and home advantage to the wrong setting.",
+      "rule": "Match stadium IDs and venue history. Recheck home advantage, same-ground history and venue-dependent evidence; preserve independently verified team form."
+    },
+    "Q03": {
+      "question": "Is this a league match, cup tie, second leg or friendly, and what result is needed?",
+      "what_if": "A side can advance with a draw or a narrow defeat.",
+      "worst_case": "Regulation outcomes get mixed with extra time, penalties or qualification; strategy is misread.",
+      "rule": "Verify format, aggregate score and outcome scope. Model regulation separately and hold unsupported scope combinations."
+    },
+    "Q36": {
+      "question": "What sources, fixture IDs, dates, minutes and sample sizes support the finding, and were they available before kickoff?",
+      "what_if": "A corrected report appears after the model locked its view.",
+      "worst_case": "Edge substitutes later knowledge and makes historical performance look artificially good.",
+      "rule": "Preserve observed-at and available-at times, input versions and source IDs. Keep after-kickoff information for analysis and grading only."
+    },
+    "Q37": {
+      "question": "Are sources independent; what if they disagree?",
+      "what_if": "Two websites copy the same provider, while an official report conflicts.",
+      "worst_case": "Duplicated facts masquerade as independent confirmation; conflicts disappear.",
+      "rule": "Trace source lineages, preserve both versions and apply a documented authority order. Hold only the affected scope unless identity itself is disputed."
+    },
+    "Q38": {
+      "question": "Is the answer a genuine zero, not collected, unavailable, disputed or not applicable?",
+      "what_if": "An empty stats response is treated as zero corners, fouls or shots.",
+      "worst_case": "Edge publishes falsely precise outputs and learns from fabricated zeros.",
+      "rule": "Use explicit evidence states. Preserve a genuine recorded zero only when verified; route unsupported outcomes to hold or approved narrower fallback."
+    },
+    "W09": {
+      "question": "Does the nominal home side have any of its usual home advantage at the replacement ground?",
+      "what_if": "The official host is playing at a different ground.",
+      "worst_case": "The model silently treats a temporary home as the same venue.",
+      "rule": "Confirm the stadium and separate usual-home, temporary-home and neutral matches."
+    },
+    "M25": {
+      "question": "Is the fixture postponed, interrupted, abandoned or rescheduled, and what can safely remain valid?",
+      "what_if": "The match starts on a new date, is called off or is not completed.",
+      "worst_case": "A stale prediction is presented as current; unfinished counts are graded as final.",
+      "rule": "Recheck identity, status and time; preserve original records. Separate no assessment, expired forecast and ungradable outcome; do not fill final counts."
+    },
+    "X01": {
+      "question": "Does an apparently independent signal come from a shared data feed or copied report?",
+      "what_if": "Three sources agree because they all copied one mistaken lineup.",
+      "worst_case": "Consensus is counted as three pieces of evidence.",
+      "rule": "Trace the source chain; count the claim once and seek independent confirmation only if the decision depends on it."
+    },
+    "X06": {
+      "question": "Are goals and events attributed to the correct team and event type?",
+      "what_if": "An own goal is assigned as a scorer’s goal or a shootout kick leaks into scored goals.",
+      "worst_case": "Goal totals, player scoring and grades disagree.",
+      "rule": "Reconcile team score and individual attribution, exclude shootout events from regulation outputs, and hold affected records on conflict."
+    },
+    "X07": {
+      "question": "Does missing coverage concentrate in specific teams, leagues or event types?",
+      "what_if": "Only televised matches include shots and cards, and they disproportionately feature favourites.",
+      "worst_case": "The covered sample is mistaken for all fixtures.",
+      "rule": "Show what portion of the intended sample is covered and how it differs. Do not extrapolate without a validated correction."
+    },
+    "X08": {
+      "question": "Was the information available early enough for the phase being audited?",
+      "what_if": "A pre-kickoff lineup was available only at the final review but gets credited to the early view.",
+      "worst_case": "The system appears more accurate than it could have been at that point.",
+      "rule": "Save separate evidence cutoffs for early, reviewed and locked versions. Compare each only with information known at that time."
+    },
+    "N03": {
+      "question": "Are these independent sources, or are they repeating the same original claim?",
+      "rule": "Trace the first attributable claim; 3 copies still count as 1 source. If it cannot be confirmed, keep it unverified and do not score it."
+    }
+  }
+}
