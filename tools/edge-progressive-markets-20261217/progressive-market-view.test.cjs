@@ -51,15 +51,63 @@ test('Actual patched client renders provisional markets, never a final pick capt
  const part=src.slice(src.indexOf('  function progressiveFor'),src.indexOf('  function publishedMarkets'));
  const raw=x=>JSON.stringify(x);
  function node(tag,t='',c=''){return {tag,t,c,childNodes:[],append(...nodes){this.childNodes.push(...nodes)},appendChild(x){this.append(x)},setAttribute(){}}}
- const ctx={node,fixtureClock:()=>({day:7}),marketRegistry:{families:[{id:'total_goals',label:'Total Goals'}]},marketProbabilityCard:(c,l,p)=>node('card',l+' '+p),selectionLabel:(_,c)=>c};
- vm.createContext(ctx);vm.runInContext(part+';this.x={progressiveFor,renderProgressiveMarkets};',ctx);
+ const ctx={node,marketRegistry:{families:[{id:'total_goals',label:'Total Goals'}]},marketProbabilityCard:(c,l,p)=>node('card',l+' '+p),selectionLabel:(_,c)=>c};
+ const calendar=src.slice(src.indexOf('  var localDayFormatters'),src.indexOf('var bibleReviewBank='));
+ const kickoffFn=src.match(/function fixtureKickoff\(f\)\{[^\n]+\}/)[0];
+ vm.createContext(ctx);
+ vm.runInContext(kickoffFn+'\n'+calendar+part+';this.x={reviewStage,progressiveFor,renderProgressiveMarkets};',ctx);
+ const {reviewStage,progressiveFor,renderProgressiveMarkets}=ctx.x;
  const r=make();r.progressive_markets_v1=V.view(r,now);
- const p=ctx.x.progressiveFor(r,now);A.ok(p);const out=raw(ctx.x.renderProgressiveMarkets(r,p));
+ const info=reviewStage(r,now);
+ A.equal(info.day,7);
+ const p=progressiveFor(r,info,now);A.ok(p);const out=raw(renderProgressiveMarkets(r,p));
  A.match(out,/Provisional market estimates/);A.match(out,/Over 2.5 73.1/);
  A.doesNotMatch(out,/Corners|Final Outcome:|Match Outlook:/);
- A.equal(ctx.x.progressiveFor({...r,provider_status:'LIVE'},now),null);
- A.equal(ctx.x.progressiveFor(r,Date.parse(kickoff)-60000),null);
- ctx.fixtureClock=()=>({day:1});A.equal(ctx.x.progressiveFor(r,now),null);
+ for(const [fixture,at] of [
+  [{...r,provider_status:'LIVE'},now],
+  [{...r,countdown_stage:'PRIVATE'},now],
+  [{...r,fixture_change_hold:true},now],
+  [r,now-86400000],
+  [r,now+6*86400000],
+  [r,Date.parse(kickoff)-60000],
+  [r,Date.parse(kickoff)],
+ ])A.equal(progressiveFor(fixture,reviewStage(fixture,at),at),null);
+ const late=Date.parse('2026-12-17T23:30:00Z');
+ const londonDay=reviewStage(r,late),sastDay=reviewStage({...r,venue_timezone:'Africa/Johannesburg'},late);
+ A.equal(londonDay.day,7);
+ A.equal(sastDay.day,6);
+ A.ok(progressiveFor(r,sastDay,late));
+ const earlierDay={...r,kickoff_at:'2026-12-24T18:00:00Z'};
+ A.equal(reviewStage(earlierDay,late).day,8);
+ A.equal(progressiveFor(earlierDay,reviewStage(earlierDay,late),late),null);
+ const tomorrow=late+86400000;
+ A.equal(reviewStage(r,tomorrow).day,6);
+ A.ok(progressiveFor(r,reviewStage(r,tomorrow),tomorrow));
+ A.equal(progressiveFor({...r,progressive_markets_v1:{...p,stage:5}},reviewStage(r,tomorrow),tomorrow),null);
+});
+test('The current daily update uses the fixture review day when its saved title disagrees',()=>{
+ const src=fs.readFileSync('sports-match-hub-evidence.js','utf8');
+ const review=src.slice(src.indexOf('function renderReview'),src.indexOf('  function stageFor'));
+ function node(tag,textContent=''){
+  return {tag,textContent,dataset:{},children:[],
+   appendChild(child){this.children.push(child);},
+   querySelector(tag){return this.children.find(child=>child.tag===tag);}
+  };
+ }
+ const ctx={node,Date:class extends Date{static now(){return now;}},
+  dayStory:()=>({title:'Local Day 2',body:[]}),fmt:x=>x,showFinalOutcome:()=>false,renderHomeAwayForm:()=>{}};
+ vm.createContext(ctx);
+ vm.runInContext(review+';this.render=renderReview;',ctx);
+ const box=node('article'),r=make();
+ r.bible_v2={daily_stories_v1:{
+  2:{day:2,title:'Local Day 3: Current narrative',facts:['Current facts'],at:new Date(now-1000).toISOString()},
+  3:{day:3,title:'Day 3: Earlier narrative',facts:['Earlier facts'],at:new Date(now-2000).toISOString()}
+ }};
+ ctx.render(box,r,{day:2,state:'PROVISIONAL'});
+ const area=box.children[0];
+ A.equal(area.dataset.reviewStage,'day-2');
+ A.equal(area.querySelector('h4').textContent,'Local Day 2: Current narrative');
+ A.equal(area.querySelector('details').querySelector('h5').textContent,'Local review Day 3: Earlier narrative');
 });
 test('Actual API route serves progressive list and detail from one signed snapshot load',async()=>{
  const raw=make(),calls=[];const api=fs.readFileSync('nations-league.js','utf8');

@@ -394,7 +394,7 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
   const visibleDay=localDay;
   const dateOnly=current?.date_basis==='MATCH_HUB_DATE_ONLY';
   const fallback=!current&&localDay===null&&info.state==='HOLD'&&!f.venue_assumption_changed&&!f.fixture_change_hold?saved.filter(x=>x.day>=2&&x.date_basis==='MATCH_HUB_DATE_ONLY').sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0]:null;
-  if(current?.title)area.querySelector('h4').textContent=dateOnly?'Calendar-date evidence — local review day separately shown':String(current.title).replace(/^Day (\d+)/,'Local Day $1');
+  if(current?.title)area.querySelector('h4').textContent=dateOnly?'Calendar-date evidence — local review day separately shown':String(current.title).replace(/^(?:Local )?Day \d+\b/i,'Local Day '+localDay);
   if(fallback){
     area.appendChild(node('p','Saved calendar-date evidence is available, but the venue-local review day is not yet confirmed.'));
     for(const line of fallback.facts)area.appendChild(node('p',customerStoryLine(line)));
@@ -473,9 +473,13 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     return f.outcome_probabilities_pct||f.customer_published_outcome_probabilities_pct||null;
   }
 
-  function progressiveFor(f, now) {
-    var p=f.progressive_markets_v1,k=Date.parse(f.kickoff_at),c=fixtureClock(f,now);
-    if(!p||p.schema!=='skcs-progressive-public-v1'||p.fixture_id!==f.fixture_id||!c||c.day<2||c.day>7||p.stage<c.day||p.stage>7||k-now<=60000||f.provider_status!=='NS'||f.result||f.countdown_stage==='PRIVATE'||f.fixture_change_hold||f.venue_assumption_changed||(f.current_kickoff_at&&Date.parse(f.current_kickoff_at)!==k))return null;
+  function progressiveFor(f, info, now) {
+    var p=f.progressive_markets_v1,day=info.day,kickoff=Date.parse(f.kickoff_at);
+    if(!info.publisher||(info.state!=='EVIDENCE'&&info.state!=='PROVISIONAL')||
+      !Number.isInteger(day)||day<2||day>7||!p||p.schema!=='skcs-progressive-public-v1'||
+      p.fixture_id!==f.fixture_id||!Number.isInteger(p.stage)||p.stage<day||p.stage>7||
+      !(kickoff-now>60000)||f.provider_status!=='NS'||f.result||f.fixture_change_hold||
+      f.venue_assumption_changed||(f.current_kickoff_at&&Date.parse(f.current_kickoff_at)!==kickoff))return null;
     return p;
   }
   function renderProgressiveMarkets(f,p){
@@ -1205,7 +1209,8 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
   }
 
   function renderDetail(f){
-    var info=stageFor(f);
+    var now=Date.now(),info=reviewStage(f,now);
+    var progressive=progressiveFor(f,info,now);
     if(info.state==='PRIVATE'){
       var box=node('article',undefined,'fixture-detail');
       var back=node('button','← Back to fixtures','btn btn--ghost');
@@ -1224,7 +1229,7 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     var local=venueLocalKickoff(f,Date.now());if(local)box.appendChild(node('p',local));var assumption=venueAssumptionNote(f);if(assumption)box.appendChild(node('p',assumption,'fixture-evidence'));
     box.appendChild(node('p','Local review status: '+info.stateLabel+'.'));
     renderReview(box,f,info);
-    if(isArchivedSchedule(f)){
+    if(isArchivedSchedule(f)&&!progressive){
       box.appendChild(node('p','There is no recorded pre-match outlook for this fixture.','fixture-detail__note'));
       return box;
     }
@@ -1247,7 +1252,6 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
       box.appendChild(ol);
     }
     if(info.publisher&&!finalVisible){
-      var progressive=progressiveFor(f,Date.now());
       if(progressive){box.appendChild(renderProgressiveMarkets(f,progressive));return box;}
       box.appendChild(node('p',info.state==='PROVISIONAL'?'Provisional review. No final outcome is published.':info.state==='CLOSED'?'No saved graded outcome is available for this fixture.':'No final outcome is published for this stage.','fixture-detail__note'));
       return box;
