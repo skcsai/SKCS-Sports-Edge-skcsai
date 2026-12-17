@@ -1,0 +1,2 @@
+﻿# EDGE-FOOTBALL-BIBLE-002 scoped release overlay
+Owner authorization: Stephen Fynn, 17 Dec 2026, continuation of the existing project. This directory contains the exact tested additive Azure overlay, not a full project activation or a claim of dependency closure. The image build guards its deployed parent and all modified assets. Existing final decision proofs, history and grades remain unchanged. Build df3k, image digest sha256:0d787f143db6f86e3ef06a9ac6a5a41527b2494c7996c38f615c78bb29ed005d. No new provider or AI calls.
