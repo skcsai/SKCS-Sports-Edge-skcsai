@@ -110,4 +110,9 @@ function accaPreScreen(leg){
  // validators still own final admission. Provisional is not a locked record.
  return {eligible:true,requiresNativeValidation:true};
 }
-module.exports={VERSION,STAGES,ALL,validateCatalogue,localDay,identity,eligible,cumulative,buildBootstrap,verifyBootstrap,taskPlan,filterDueMarketFamilies,bannedOverHalf,accaPreScreen};
+function utcDay(kickoff,now){
+ const k=Date.parse(kickoff);
+ if(!Number.isFinite(k)||!Number.isFinite(now)||now>=k)return null;
+ return 1+Math.floor(k/86400000)-Math.floor(now/86400000);
+}
+module.exports={utcDay,VERSION,STAGES,ALL,validateCatalogue,localDay,identity,eligible,cumulative,buildBootstrap,verifyBootstrap,taskPlan,filterDueMarketFamilies,bannedOverHalf,accaPreScreen};

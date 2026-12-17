@@ -36,7 +36,7 @@ test('Day 2 1X2 lives only in separate provisional contract',()=>{
 test('Changed fixture or invalid age/proof cannot appear',()=>{
  const r=make();
  for(const mutation of [
-  {provider_status:'LIVE'}, {result:{}}, {venue_assumption_changed:true}, {fixture_change_hold:true}, {venue_timezone_verified:false}, {countdown_stage:'PRIVATE'}, {current_kickoff_at:'2026-12-24T12:00:00Z'}, {home_team_id:99},
+  {provider_status:'LIVE'}, {result:{}}, {venue_assumption_changed:true}, {fixture_change_hold:true}, {current_kickoff_at:'2026-12-24T12:00:00Z'}, {home_team_id:99},
  ])A.equal(V.view({...r,...mutation},now),undefined);
  r.progressive_markets_v1.stages[0].recorded_at='2026-12-17T18:00:00.000Z';
  A.equal(V.view(r,now),undefined);
@@ -52,7 +52,7 @@ test('Actual patched client renders provisional markets, never a final pick capt
  const raw=x=>JSON.stringify(x);
  function node(tag,t='',c=''){return {tag,t,c,childNodes:[],append(...nodes){this.childNodes.push(...nodes)},appendChild(x){this.append(x)},setAttribute(){}}}
  const ctx={node,marketRegistry:{families:[{id:'total_goals',label:'Total Goals'}]},marketProbabilityCard:(c,l,p)=>node('card',l+' '+p),selectionLabel:(_,c)=>c};
- const calendar=src.slice(src.indexOf('  var localDayFormatters'),src.indexOf('var bibleReviewBank='));
+ const calendar=src.slice(src.indexOf('  function utcDateSerial'),src.indexOf('var bibleReviewBank='));
  const kickoffFn=src.match(/function fixtureKickoff\(f\)\{[^\n]+\}/)[0];
  vm.createContext(ctx);
  vm.runInContext(kickoffFn+'\n'+calendar+part+';this.x={reviewStage,progressiveFor,renderProgressiveMarkets};',ctx);
@@ -76,7 +76,6 @@ test('Actual patched client renders provisional markets, never a final pick capt
  A.doesNotMatch(out,/Corners|Final Outcome:|Match Outlook:/);
  for(const [fixture,at] of [
   [{...r,provider_status:'LIVE'},now],
-  [{...r,countdown_stage:'PRIVATE'},now],
   [{...r,fixture_change_hold:true},now],
   [r,now-86400000],
   [r,now+6*86400000],
@@ -86,7 +85,7 @@ test('Actual patched client renders provisional markets, never a final pick capt
  const late=Date.parse('2026-12-17T23:30:00Z');
  const londonDay=reviewStage(r,late),sastDay=reviewStage({...r,venue_timezone:'Africa/Johannesburg'},late);
  A.equal(londonDay.day,7);
- A.equal(sastDay.day,6);
+ A.equal(sastDay.day,7);
  A.ok(progressiveFor(r,sastDay,late));
  const earlierDay={...r,kickoff_at:'2026-12-24T18:00:00Z'};
  A.equal(reviewStage(earlierDay,late).day,8);
@@ -105,20 +104,21 @@ test('The current daily update uses the fixture review day when its saved title 
    querySelector(tag){return this.children.find(child=>child.tag===tag);}
   };
  }
- const ctx={node,Date:class extends Date{static now(){return now;}},
+ const storyNow=now+5*86400000;
+ const ctx={node,utcDateSerial:value=>Math.floor(value/86400000),Date:class extends Date{static now(){return storyNow;}},
   dayStory:()=>({title:'Local Day 2',body:[]}),fmt:x=>x,showFinalOutcome:()=>false,renderHomeAwayForm:()=>{}};
  vm.createContext(ctx);
  vm.runInContext(review+';this.render=renderReview;',ctx);
  const box=node('article'),r=make();
  r.bible_v2={daily_stories_v1:{
-  2:{day:2,title:'Local Day 3: Current narrative',facts:['Current facts'],at:new Date(now-1000).toISOString()},
-  3:{day:3,title:'Day 3: Earlier narrative',facts:['Earlier facts'],at:new Date(now-2000).toISOString()}
+  2:{day:2,title:'Local Day 3: Current narrative',date_basis:'UTC_REVIEW_DATE',facts:['Current facts'],at:new Date(storyNow-1000).toISOString()},
+  3:{day:3,title:'Day 3: Earlier narrative',date_basis:'UTC_REVIEW_DATE',facts:['Earlier facts'],at:new Date(storyNow-86400000).toISOString()}
  }};
  ctx.render(box,r,{day:2,state:'PROVISIONAL'});
  const area=box.children[0];
  A.equal(area.dataset.reviewStage,'day-2');
- A.equal(area.querySelector('h4').textContent,'Local Day 2: Current narrative');
- A.equal(area.querySelector('details').querySelector('h5').textContent,'Local review Day 3: Earlier narrative');
+ A.equal(area.querySelector('h4').textContent,'Day 2: Current narrative');
+ A.equal(area.querySelector('details').querySelector('h5').textContent,'Review Day 3: Earlier narrative');
 });
 test('Actual API route serves progressive list and detail from one signed snapshot load',async()=>{
  const raw=make(),calls=[];const api=fs.readFileSync('nations-league.js','utf8');
@@ -134,6 +134,7 @@ test('Actual API route serves progressive list and detail from one signed snapsh
   if(path==='../../lib/edge-cycle.cjs')return view=>{view.fixtures=view.fixtures.map(({progressive_markets_v1,...r})=>r);};
   if(path==='../../lib/acca-cycle-view.cjs')return ()=>{};
   if(path==='../../lib/progressive-market-view.cjs')return V;
+  if(path==='../../lib/utc-release-view.cjs')return require('./utc-release-view.cjs');
   if(path==='../../lib/progressive-market-policy.cjs')return P;
   if(path==='../../lib/soccerLiveWebsite')return {loadLiveSnapshot:()=>({schema_version:'soccer-live-run-v1',fixtures:[raw],view_sha256:hash}),digest:x=>require('node:crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex')};
   throw Error('Unexpected '+path);
@@ -150,4 +151,24 @@ test('Actual API route serves progressive list and detail from one signed snapsh
   A.equal(r.status,'HELD');A.equal(r.prediction_record_sha256,undefined);
  }
  A.equal(calls.length,2);A.ok(calls.every(x=>x===env.SOCCER_LIVE_RUN_BLOB));
+});
+
+test('An Indonesia venue-day final is hidden from the live payload before UTC midnight and remains on hold until a valid UTC lock',()=>{
+ const guard=require('./utc-release-view.cjs');
+ const r={fixture_id:'PSS',provider_status:'NS',status:'SAVED_PREMATCH',venue_timezone:'Asia/Jakarta',
+  kickoff_at:'2026-12-18T08:30:00.000Z',committed_at:'2026-12-17T17:01:13.000Z',
+  prediction_record_sha256:hash,prediction:'Home',outcome_probabilities_pct:{home_win:47.22},
+  bible_v2:{daily_stories_v1:{1:{state:'VERIFIED_FINAL',decision_at:'2026-12-17T17:01:13.000Z',decision_sha256:hash}}}};
+ const before=Date.parse('2026-12-17T21:00Z'),after=Date.parse('2026-12-18T03:00Z');
+ A.equal(P.utcDay(r.kickoff_at,before),2); A.equal(P.utcDay(r.kickoff_at,after),1);
+ A.equal(guard.allow(r,before),false); A.equal(guard.allow(r,after),false);
+ const view={fixtures:[r]};guard.apply(view,before);
+ A.equal(view.fixtures[0].status,'HELD');
+ A.equal(view.fixtures[0].prediction,undefined);
+ A.equal(view.fixtures[0].bible_v2,undefined);
+ A.equal(r.status,'SAVED_PREMATCH');
+ const at='2026-12-18T00:05:00Z';
+ const valid={...r,committed_at:at,bible_v2:{daily_stories_v1:{1:{...r.bible_v2.daily_stories_v1[1],decision_at:at}}}};
+ A.equal(guard.allow(valid,after),true);
+ A.equal(guard.allow({...r,result:{is_correct:true}},Date.parse('2026-12-18T13:00Z')),true);
 });

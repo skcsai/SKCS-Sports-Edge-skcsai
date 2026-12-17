@@ -21,9 +21,9 @@ const {selectCustomerSavedOffers}=require('../../backend/services/soccerLiveSmbP
 function customerView(snapshot){
  // Preserve the original saved records/hash; add a separate publication decision.
  const live=snapshot.schema_version==='soccer-live-run-v1';
- const hidden=live?snapshot.fixtures.filter(f=>f.countdown_stage==='PRIVATE'):[];
- if(hidden.some(f=>f.status!=='HELD'||f.prediction_record_sha256||f.result))throw Error('Invalid private fixture state');
- const fixtures=hidden.length?snapshot.fixtures.filter(f=>f.countdown_stage!=='PRIVATE'):snapshot.fixtures;
+ const hide=f=>!f.result&&require('../../lib/progressive-market-policy.cjs').utcDay(f.current_kickoff_at||f.kickoff_at,Date.now())>=9;
+ const hidden=live?snapshot.fixtures.filter(hide):[];
+ const fixtures=hidden.length?snapshot.fixtures.filter(f=>!hide(f)):snapshot.fixtures;
 
  const view={...snapshot,fixtures:fixtures.map(original=>{const hold=require('../../lib/footballFixtureEligibility').fixtureReviewHold(original),f=hold?{...original,fixture_change_hold:hold}:original,selected=selectCustomerSavedOffers(f);return {...f,customer_publication:require('../../lib/footballPublicationView').publicationView(f),customer_same_match_offers:customerSameMatchOffers(selected.offers,f),customer_same_match_offers_source:selected.source,customer_same_match_offers_generated_at:selected.generated_at};})};
  if(hidden.length){
@@ -34,6 +34,7 @@ function customerView(snapshot){
    }
  if(live){
    require('../../lib/edge-cycle.cjs')(view);
+   require('../../lib/utc-release-view.cjs').apply(view,Date.now());
    require('../../lib/progressive-market-view.cjs').attach(view.fixtures,fixtures,Date.now());
    view.progressive_market_groups_v1=require('../../lib/progressive-market-policy.cjs').STAGES;
    require('../../lib/acca-cycle-view.cjs')(view,Date.now());
@@ -53,7 +54,8 @@ module.exports=createEvidenceHandler(authenticate,async(req)=>{
      if(!match)throw Error('Invalid fixture detail identity');
      const currentSnapshot=require('../../lib/soccerLiveWebsite').loadLiveSnapshot(await readPrivateBlob({account:process.env.AZURE_EVIDENCE_STORAGE_ACCOUNT,container:process.env.AZURE_EVIDENCE_STORAGE_CONTAINER,blob:process.env.SOCCER_LIVE_RUN_BLOB,maxBytes:10*1024*1024}));
      const current=currentSnapshot.fixtures.find(row=>row.fixture_id===fixtureId);
-     if(!current||current.countdown_stage==='PRIVATE')throw Error('Fixture current publication binding invalid');
+     if(!current||(!current.result&&require('../../lib/progressive-market-policy.cjs').utcDay(current.current_kickoff_at||current.kickoff_at,Date.now())>=9))throw Error('Fixture current publication binding invalid');
+     if(!current.bible_final&&!require('../../lib/utc-release-view.cjs').allow(current,Date.now()))return customerView({...currentSnapshot,fixtures:[current],accumulators:null});
      if(current.bible_final){
        const base=customerView({...currentSnapshot,fixtures:[current],accumulators:null});
        const f=base.fixtures[0];

@@ -84,21 +84,21 @@
 
   function fmt(value){
     return new Intl.DateTimeFormat('en-ZA',{
-      timeZone:'Africa/Johannesburg',
+      timeZone:'UTC',
       day:'2-digit',month:'short',year:'numeric',
       hour:'2-digit',minute:'2-digit',hourCycle:'h23'
-    }).format(new Date(value))+' SAST';
+    }).format(new Date(value))+' UTC';
   }
 
   function ymd(value){
     return new Intl.DateTimeFormat('en-CA',{
-      timeZone:'Africa/Johannesburg',
+      timeZone:'UTC',
       year:'numeric',month:'2-digit',day:'2-digit'
     }).format(new Date(value));
   }
 
   function windowBase(){
-    return new Date(ymd(new Date())+'T12:00:00+02:00');
+    return new Date(ymd(new Date())+'T12:00:00Z');
   }
 
   function dateForOffset(offset){
@@ -109,11 +109,11 @@
     return ymd(dateForOffset(offset));
   }
 
-  function tabLabel(offset){if(offset===-1)return 'History / Results';if(offset===0||offset===1)return DAY_LABELS[offset];return new Intl.DateTimeFormat('en-ZA',{timeZone:'Africa/Johannesburg',weekday:'long'}).format(dateForOffset(offset));}
+  function tabLabel(offset){if(offset===-1)return 'History / Results';if(offset===0||offset===1)return DAY_LABELS[offset];return new Intl.DateTimeFormat('en-ZA',{timeZone:'UTC',weekday:'long'}).format(dateForOffset(offset));}
   function tabDate(offset){
     if(offset===-1)return 'Started / completed';
     return new Intl.DateTimeFormat('en-ZA',{
-      timeZone:'Africa/Johannesburg',
+      timeZone:'UTC',
       day:'2-digit',month:'short'
     }).format(dateForOffset(offset));
   }
@@ -150,44 +150,20 @@
     return isArchivedSchedule(f)||(f.status==='HELD'&&f.hold_reason==='PREDICTION_SCOPE_NOT_AUTHORIZED');
   }
 
-  // Use only the publisher's fixture-bound venue clock, never the SAST calendar tab.
-  var localDayFormatters=new Map(),localKickFormatters=new Map();
-  function localDateSerial(value,zone){
-    var formatter=localDayFormatters.get(zone);
-    if(!formatter){formatter=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric'});localDayFormatters.set(zone,formatter);}
-    var x=formatter.formatToParts(new Date(value)),d={};x.forEach(function(p){d[p.type]=p.value;});return Date.UTC(+d.year,+d.month-1,+d.day);
-  }
+  function utcDateSerial(value){return Math.floor(value/86400000);}
   function fixtureClock(f,now){
-    var kick=Date.parse(fixtureKickoff(f)),g=f.venue_assumption;
-    if(!Number.isFinite(kick)||f.venue_assumption_changed||f.fixture_change_hold)return null;
-    var zone=f.bible_v2?.zone||f.venue_timezone,zones,assumed=false;
-    if(g?.kind==='USUAL_HOME_GROUND_UNCONFIRMED'){
-      if(Number(g.team_id)!==Number(f.home_team_id)||!(Number(g.fixture_id)===Number(f.provider_fixture_id)||(g.fixture_id==null&&g.source_kind==='VERIFIED_TEAM_ARCHIVE'&&Number(g.id)>0&&g.name&&g.city))||!/^[a-f0-9]{64}$/i.test(g.source_sha256||'')||!g.timezone||g.timezone!==zone)return null;
-      zones=Array.isArray(g.possible_timezones)&&g.possible_timezones.length?[...new Set(g.possible_timezones)]:[g.timezone];
-      if(!zones.includes(zone))return null;assumed=true;
-    }else{
-      if(f.venue_timezone_verified!==true||f.venue_timezone_assumed===true||!zone||zone!==f.venue_timezone)return null;zones=[zone];
-    }
-    try{var days=zones.map(function(z){return 1+(localDateSerial(kick,z)-localDateSerial(now,z))/86400000;});
-      if(!days.length||!days.every(function(d){return Number.isSafeInteger(d)&&d===days[0];}))return null;
-      return {zone:zone,zones:zones,assumed:assumed,day:days[0],kick:kick};
-    }catch(_){return null;}
+    const kick=Date.parse(fixtureKickoff(f));
+    if(!Number.isFinite(kick)||!Number.isFinite(now)||f.venue_assumption_changed||f.fixture_change_hold)return null;
+    return {day:1+utcDateSerial(kick)-utcDateSerial(now)};
   }
   function venueAssumptionNote(f){
     var g=f.venue_assumption;if(!g||g.kind!=='USUAL_HOME_GROUND_UNCONFIRMED')return '';
     if(f.venue_assumption_changed||f.fixture_change_hold)return 'Fixture or venue evidence has changed. Scout must reassess the previous home-ground assumption.';
     return g.name?'Venue unconfirmed; assumed home ground: '+g.name+'.':'Venue unconfirmed; the home team’s usual ground is assumed. Scout is checking.';
   }
-  function venueLocalKickoff(f,now){
-    var clock=fixtureClock(f,now);if(!clock)return '';
-    if(clock.zones.length>1)return 'Venue-local review day agreed; exact local clock not confirmed.';
-    var z=clock.zone,formatter=localKickFormatters.get(z);
-    if(!formatter){formatter=new Intl.DateTimeFormat('en-ZA',{timeZone:z,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'});localKickFormatters.set(z,formatter);}
-    return 'Venue local: '+formatter.format(new Date(clock.kick))+(clock.assumed?' (assumed clock)':'');
-  }
   function day1Release(f,now){
     const p=f.bible_v2?.daily_stories_v1?.[1], k=Date.parse(f.kickoff_at), d=Date.parse(p?.decision_at), at=Date.parse(p?.at);
-    return p?.presentation==='customer-day1-v1'&&p.state==='VERIFIED_FINAL'&&/^[a-f0-9]{64}$/.test(p.version_sha256||'')&&p.decision_sha256===f.prediction_record_sha256&&p.decision_sha256&&f.provider_status==='NS'&&!f.fixture_change_hold&&!f.venue_assumption_changed&&d<=at&&at<=now&&d<=now&&k-d>60000&&now<k?p:null;
+    return p?.presentation==='customer-day1-v1'&&p.state==='VERIFIED_FINAL'&&/^[a-f0-9]{64}$/.test(p.version_sha256||'')&&p.decision_sha256===f.prediction_record_sha256&&p.decision_sha256&&f.provider_status==='NS'&&!f.fixture_change_hold&&!f.venue_assumption_changed&&d<=at&&at<=now&&d<=now&&k-d>60000&&now<k&&utcDateSerial(now)===utcDateSerial(k)&&utcDateSerial(d)===utcDateSerial(k)?p:null;
   }
   function reviewStage(f,now){
     var code=f.countdown_stage,kick=Date.parse(fixtureKickoff(f));
@@ -197,13 +173,13 @@
     if(f.venue_assumption_changed||f.fixture_change_hold)return out('HOLD','Fixture or venue changed: review needed');
     if(f.provider_status&&f.provider_status!=='NS'&&f.provider_status!=='TBD')return out('HOLD','Fixture status changed: review needed');
     var c=fixtureClock(f,now),day=c?.day;
-    if(!Number.isSafeInteger(day)){if(Number.isFinite(kick)&&kick-now>=9*86400000)return out('PRIVATE','Private');return out('HOLD','Local countdown awaiting confirmation');}
+    if(!Number.isSafeInteger(day)){if(Number.isFinite(kick)&&kick-now>=9*86400000)return out('PRIVATE','Private');return out('HOLD','Countdown awaiting confirmation');}
     if(day>=9)return out('PRIVATE','Private',day);
-    if(day>=7)return out('EVIDENCE',day===8?'Local Day 8: Fixture opens':'Local Day 7: First evidence review',day);
-    if(day>=2)return out('PROVISIONAL','Local Day '+day+': Evidence in review',day);
+    if(day>=7)return out('EVIDENCE',day===8?'Day 8: Fixture opens':'Day 7: First evidence review',day);
+    if(day>=2)return out('PROVISIONAL','Day '+day+': Evidence in review',day);
     var saved=Date.parse(f.committed_at||f.persisted_at);
-    if(day===1&&code==='DECISION'&&day1Release(f,now)&&f.provider_status==='NS'&&!f.fixture_change_hold&&Number.isFinite(saved)&&saved<=now&&kick-saved>60000&&Date.parse(f.kickoff_at)===kick&&c.zones.every(function(z){return localDateSerial(saved,z)===localDateSerial(kick,z);}))return out('DECISION','Local Day 1: Final decision',day);
-    return out('HOLD','Local Day 1: Final outcome not verified',day);
+    if(day===1&&code==='DECISION'&&day1Release(f,now)&&f.provider_status==='NS'&&!f.fixture_change_hold&&Number.isFinite(saved)&&saved<=now&&kick-saved>60000&&Date.parse(f.kickoff_at)===kick&&utcDateSerial(saved)===utcDateSerial(kick))return out('DECISION','Day 1: Final decision',day);
+    return out('HOLD','Day 1: Final outcome not verified',day);
   }
 var bibleReviewBank=[{"id":"Q01","day":8,"q":"Is this the right fixture, with the correct teams, league, season, round, kickoff and status?","title":"Identity"},{"id":"Q02","day":8,"q":"Is the home side at its usual ground, a different ground or a neutral venue?","title":"Venue"},{"id":"Q03","day":8,"q":"Is this a league match, cup tie, second leg or friendly, and what result is needed?","title":"Competition rules"},{"id":"Q36","day":8,"q":"What sources, fixture IDs, dates, minutes and sample sizes support the finding, and were they available before kickoff?","title":"Provenance and timing"},{"id":"Q37","day":8,"q":"Are sources independent; what if they disagree?","title":"Source agreement"},{"id":"Q38","day":8,"q":"Is the answer a genuine zero, not collected, unavailable, disputed or not applicable?","title":"Missing evidence"},{"id":"Q04","day":7,"q":"What were the positions and games played before kickoff?","title":"Pre-match table"},{"id":"Q05","day":7,"q":"What is at stake, and what supports it?","title":"Incentives"},{"id":"Q06","day":7,"q":"What do the last five and ten completed matches show, including dates, scores and opponents?","title":"Recent results"},{"id":"Q07","day":7,"q":"How do the host at home and visitor away compare with their overall records?","title":"Home and away"},{"id":"Q08","day":7,"q":"Do opponent quality, cups, dismissals or outliers explain apparent form?","title":"Form distortion"},{"id":"Q09","day":7,"q":"Do results agree with shot quality and chances created or conceded?","title":"Chances versus goals"},{"id":"Q10","day":7,"q":"What changes in manager, squad, formation or approach make older matches less comparable?","title":"Recent change"},{"id":"Q11","day":6,"q":"What happened in previous meetings, and who hosted at which ground?","title":"Team history"},{"id":"Q21","day":6,"q":"How does each side usually press, defend and attack, and has it changed?","title":"Playing style"},{"id":"Q23","day":6,"q":"How does each side behave when ahead, level or behind?","title":"Game state"},{"id":"Q26","day":6,"q":"What has each expected starter or key substitute contributed in comparable roles and minutes?","title":"Individual contribution"},{"id":"Q42","day":6,"q":"Is the same history counted in form, venue and head-to-head?","title":"Double counting"},{"id":"Q12","day":5,"q":"Has the lower-ranked host repeatedly troubled this visitor at this exact ground, even when the visitor ranked higher at the time?","title":"Challenge the favourite"},{"id":"Q13","day":5,"q":"Is this pattern unusual against comparable opponents, not just normal home performance?","title":"Comparison group"},{"id":"Q14","day":5,"q":"Is there repeated evidence of how the host causes problems?","title":"Mechanism"},{"id":"Q15","day":5,"q":"What weakens or contradicts the historical pattern?","title":"Counterexamples"},{"id":"Q22","day":5,"q":"Where might one team exploit the other: width, set plays, transitions or build-up pressure?","title":"Tactical weakness"},{"id":"Q31","day":5,"q":"Is a surprising result a repeatable matchup issue or one exceptional game?","title":"Repeatability"},{"id":"Q32","day":5,"q":"Is there evidence for why the match went that way, or only a score and timeline?","title":"Explanation"},{"id":"Q33","day":5,"q":"Was an unusual booking for the challenge, tactical misconduct, dissent or something else?","title":"Unusual card"},{"id":"Q34","day":5,"q":"Did a red card, penalty, own goal, keeper error or finishing swing distort the result?","title":"Distorting incident"},{"id":"Q35","day":5,"q":"Did a new manager, big transfer, injury return or changed role invalidate earlier evidence?","title":"Regime change"},{"id":"Q41","day":5,"q":"What is the strongest case against the baseline, including credible home, draw and away paths?","title":"Challenge the baseline"},{"id":"Q16","day":4,"q":"Who is current, expected, confirmed or unavailable, including transfers and loans?","title":"Squad identity"},{"id":"Q17","day":4,"q":"Who is injured, suspended, doubtful, returning or likely rested, and how fresh is the source?","title":"Availability"},{"id":"Q18","day":4,"q":"Who replaces a missing player, and what changes in role or style?","title":"Replacement"},{"id":"Q19","day":4,"q":"Who creates chances, takes set pieces, defends crosses and organises the back line?","title":"Responsibilities"},{"id":"Q20","day":4,"q":"Who carries recent minutes and where is there evidence of fatigue, rotation or reduced depth?","title":"Workload"},{"id":"Q24","day":4,"q":"Do rest, travel, weather, pitch, crowd or kickoff differ in a meaningful way?","title":"Conditions"},{"id":"Q25","day":4,"q":"Who is officiating and what relevant team or player history is verified?","title":"Referee"},{"id":"Q27","day":4,"q":"Which expected player duels could change the match?","title":"Individual duel"},{"id":"Q28","day":4,"q":"Was it the same fixture, shared minutes, overlapping roles or a directly evidenced interaction?","title":"Proven interaction"},{"id":"Q29","day":4,"q":"Which teammate combinations matter, and how did they perform together or apart?","title":"Partnerships"},{"id":"Q30","day":4,"q":"How has the player performed against this opponent, venue, manager or referee?","title":"Specific player history"},{"id":"Q43","day":3,"q":"Which findings should affect estimates, be shown only, or remain out?","title":"Evidence action"},{"id":"Q44","day":3,"q":"Can the probabilities agree with the same possible match outcomes?","title":"Cross-outcome consistency"},{"id":"Q46","day":3,"q":"Can we reproduce the exact pre-kickoff assessment?","title":"Reproducibility"},{"id":"Q39","day":2,"q":"What changed after the first review in availability, venue, kickoff or conditions?","title":"Late evidence"},{"id":"Q40","day":2,"q":"What needs rerunning, what stays unchanged and why?","title":"Dependency and revision"},{"id":"Q45","day":1,"q":"Can Edge explain the output, what could make it wrong and when it must hold?","title":"Final pre-match call"},{"id":"Q47","day":0,"q":"Did the match follow the expected scenario, or did something else decide it?","title":"Result versus reasoning"},{"id":"Q48","day":0,"q":"If Edge warned of an upset, did the predicted matchup issue actually occur?","title":"Upset follow-through"},{"id":"Q49","day":0,"q":"Does the additional question improve performance on unseen matches across scopes?","title":"Out-of-sample testing"},{"id":"Q50","day":0,"q":"Should the question remain in scoring, become conditional or be removed from scoring?","title":"Keep, restrict or retire"},{"id":"M25","day":8,"q":"Is the fixture postponed, interrupted, abandoned or rescheduled, and what can safely remain valid?","title":"Interrupted, abandoned or rescheduled matches"},{"id":"M01","day":6,"q":"What supports a home win, draw or away win in regulation, and what is the strongest credible path for each?","title":"Win / draw / win"},{"id":"M02","day":6,"q":"How do double chance, draw-no-bet and handicap outcomes follow from the regulation score distribution, including pushes and split lines?","title":"Double chance, draw-no-bet and handicaps"},{"id":"M03","day":6,"q":"What supports qualification separately from the regulation result, extra time and a shootout?","title":"Qualification, extra time and penalties"},{"id":"M04","day":6,"q":"What is the evidence for each over/under goals line after separating ordinary matches from outliers?","title":"Total goals, over / under"},{"id":"M05","day":6,"q":"What goal distribution does each team support, and does it add up consistently to the match total?","title":"Goals by team"},{"id":"M06","day":6,"q":"What supports both teams scoring or either team keeping a clean sheet, and do these agree with the same score distribution?","title":"Both teams to score and clean sheets"},{"id":"M07","day":6,"q":"Do exact scores, goal bands and margins agree, including the probability of scorelines not displayed?","title":"Correct score, exact goals, goal bands and winning margin"},{"id":"M08","day":6,"q":"What supports each half and the half-time/full-time combination without contradicting the full match?","title":"First half, second half and half-time/full-time"},{"id":"M09","day":6,"q":"What supports first or next scorer team and timing, and have we included the possibility of no goal?","title":"First or next team to score, timing and no-goal state"},{"id":"M10","day":4,"q":"What supports each total corners line after adjusting for opposition and score state?","title":"Corners, over / under"},{"id":"M11","day":4,"q":"What supports each team's corners, who wins the corner count, and where are ties or pushes possible?","title":"Team corners, most corners, spread and ties"},{"id":"M12","day":4,"q":"What evidence supports first corner and corners by half, and is timing coverage reliable?","title":"First-half, second-half and first corner"},{"id":"M13","day":4,"q":"What supports total and team cards after accounting for the matchup, referee and score state?","title":"Match cards and team cards"},{"id":"M14","day":4,"q":"Which counts are we predicting: yellows, straight reds, second cautions, dismissals or card points?","title":"Yellow, red, second yellow and card points"},{"id":"M15","day":4,"q":"Does the player's role, expected minutes and relevant history support any player-card or first-card assessment?","title":"Player card and first card"},{"id":"M16","day":4,"q":"What supports fouls committed and suffered, and are those events attributed correctly without treating cards as a proxy?","title":"Fouls committed and fouls suffered"},{"id":"M17","day":4,"q":"What supports team shots, shots on target and blocked attempts under the same event definitions?","title":"Team shots, shots on target and blocked attempts"},{"id":"M18","day":4,"q":"Does this player's role and likely time on the pitch support shots or shots on target?","title":"Player shots and shots on target"},{"id":"M19","day":4,"q":"Does the evidence support a named goalscorer, assist provider, or headed or set-piece goal under the stated definition?","title":"Goalscorers, assists and headed or set-piece goals"},{"id":"M20","day":4,"q":"How many saves could the goalkeeper face given the opponent's eligible on-target chances and the confirmed keeper?","title":"Goalkeeper saves"},{"id":"M21","day":4,"q":"Are possession, passes and other player counts comparable across sources, roles, minutes and match states?","title":"Possession, passes and other player counts"},{"id":"M22","day":4,"q":"Is there enough reliable, comparable evidence to assess penalties, VAR, offsides or other rare events?","title":"Penalties, VAR, offsides and other rare events"},{"id":"M23","day":3,"q":"Can all components of a combined outcome occur together, and does the combined probability account for dependence?","title":"Combined outcomes and same-match scenarios"},{"id":"M26","day":3,"q":"Do the event definition, model and actual evidence support this outcome, or should we hold it?","title":"Unsupported, new or low-coverage outcomes"},{"id":"M24","day":2,"q":"What changed in the lineup, and which team, player and combined outcomes must be rechecked?","title":"Late changed lineup and linked outputs"},{"id":"M28","day":1,"q":"Does the outcome qualify for this publication stage, and do we still have enough time to verify before cutoff?","title":"Publication stage and late deadline"},{"id":"M27","day":0,"q":"How should we grade genuine results or later corrections without changing the locked forecast?","title":"Settlement and later corrections"},{"id":"W09","day":8,"q":"Does the nominal home side have any of its usual home advantage at the replacement ground?","title":"The official host is playing at a different ground."},{"id":"W03","day":7,"q":"Does the five-win streak survive comparison with stronger opposition?","title":"Five wins look strong, but most were against weaker opposition."},{"id":"W08","day":7,"q":"Does needing only a draw change the stronger side’s credible match paths?","title":"The stronger side only needs a draw."},{"id":"W01","day":5,"q":"What does a first recorded yellow actually tell us about the player’s next match?","title":"A rarely penalised player gets a first recorded yellow."},{"id":"W02","day":5,"q":"Does the weak host have a repeatable advantage against this opponent at this exact ground?","title":"A weak host repeatedly beats the leader at this exact ground."},{"id":"W04","day":5,"q":"How much of the heavy defeat reflected the early red card rather than ordinary team strength?","title":"An early red card preceded a heavy defeat."},{"id":"W05","day":5,"q":"Does the old matchup pattern survive a change of ground, coach or squad?","title":"The historical bogey team changes ground, manager or squad."},{"id":"W06","day":4,"q":"Can the star still play the same role without the teammate who enables it?","title":"A star is available but the player who makes that role work is missing."},{"id":"W07","day":4,"q":"Do the same names on the team sheet mean the same tactical roles?","title":"The same players start but one changes role."},{"id":"W10","day":4,"q":"Is the referee’s average relevant to this competition and specific matchup?","title":"A referee has a high card average, but this matchup has been clean."},{"id":"W11","day":4,"q":"Is there evidence that the weather forecast changes this fixture’s outcomes?","title":"Severe weather is forecast but there’s no comparable evidence."},{"id":"W12","day":4,"q":"Which sources can confirm the player’s availability, and what depends on the answer?","title":"Conflicting reports say a key player is out or starts."},{"id":"W13","day":3,"q":"state. Can these predictions coexist under the same match scope, assumptions and probability rules?","title":"Two probabilities cannot both be right or depend on the same match"},{"id":"W14","day":0,"q":"Did Edge identify why the upset occurred, or merely name the right outcome?","title":"The upset happens, but for a different reason than Edge gave."},{"id":"N01","day":9,"q":"Which player, club, league, coach and official team-news sources are approved for this fixture and permitted for this use?","title":"Scout news and evidence"},{"id":"N02","day":9,"q":"What was actually reported, when was it published and first seen, and which fixture, player or coach does it relate to?","title":"Scout news and evidence"},{"id":"N03","day":8,"q":"Are these independent sources, or are they repeating the same original claim?","title":"Scout news and evidence"},{"id":"N04","day":7,"q":"Is this news genuinely new, or is an old injury, transfer or quote being presented as current?","title":"Scout news and evidence"},{"id":"N05","day":6,"q":"Did an injury report confirm absence, report doubt, or only describe a training session?","title":"Scout news and evidence"},{"id":"N06","day":5,"q":"Does a confirmed coaching change or departure actually change the likely setup for this match?","title":"Scout news and evidence"},{"id":"N07","day":4,"q":"Who can deputise, and do their expected role, minutes or set-piece duties change specific outcomes?","title":"Scout news and evidence"},{"id":"N08","day":4,"q":"Are team reports, coach quotes and lineup information confirmed for this specific fixture, or are they projected or conflicting?","title":"Scout news and evidence"},{"id":"N09","day":3,"q":"Does the latest evidence change a number, the explanation only, or neither?","title":"Scout news and evidence"},{"id":"N10","day":2,"q":"Is a change in odds supported by a verified football update, or is it only a reason to investigate?","title":"Scout news and evidence"},{"id":"N11","day":1,"q":"Did a confirmed lineup, withdrawal or other material correction arrive early enough to verify and rerun the affected outcomes before kickoff?","title":"Scout news and evidence"},{"id":"N12","day":1,"q":"Is the reported change actually new, late, retracted, or available only after the pre-match cutoff?","title":"Scout news and evidence"},{"id":"C01","day":3,"q":"Do all assertions concern the same fixture, period, counting definition, condition and version?","title":"Check matching scope first"},{"id":"C02","day":3,"q":"Do home win, draw and away win each lie from 0% to 100% and sum to 100% before display rounding?","title":"Complete result probabilities"},{"id":"C03","day":3,"q":"Are BTTS Yes and No, or equivalent opposing outcomes, complements in the same scope?","title":"Complementary events"},{"id":"C04","day":3,"q":"Does Over 3.5 ever exceed Over 2.5 for the same total? Does Under 2.5 ever exceed Under 3.5?","title":"Nested goal, corner and card lines"},{"id":"C05","day":3,"q":"Is BTTS Yes at most each team’s chance of scoring and at most Over 1.5 overall?","title":"Both sides scoring"},{"id":"C06","day":3,"q":"Does home clean sheet equal away no-goal? Does away clean sheet equal home no-goal?","title":"Clean sheets and team goals"},{"id":"C07","day":3,"q":"Is the probability for 2-1 no larger than home win, BTTS Yes and Over 2.5 individually? Do disjoint exact scores fit the published distribution?","title":"Correct scores and wider events"},{"id":"C08","day":3,"q":"Does 1X equal home win plus draw? Is a draw reported distinctly as a push in draw-no-bet?","title":"Double chance and draw-no-bet"},{"id":"C09","day":3,"q":"Does a first-half event imply that same event in full time? Can a joint simulation assign more first-half goals or corners than full-match totals?","title":"Segment and whole counts"},{"id":"C10","day":3,"q":"For each supported path, do both team counts add to the total under the same event definitions?","title":"Teams and combined counts"},{"id":"C11","day":3,"q":"Are shots on target bounded by total shots when the source uses that inclusive definition?","title":"Shot categories"},{"id":"C12","day":3,"q":"Is a combined outcome no larger than its least likely component and no smaller than their mathematically possible minimum?","title":"Joint outcomes"},{"id":"C13","day":3,"q":"Are raw yellow/red events distinguished from dismissals, second cautions, team staff cards and points?","title":"Card-count classes"},{"id":"C14","day":3,"q":"Do all combined values, text and claims belong to compatible review versions, and are all called locked only if eligible?","title":"Stage and evidence"},{"id":"C15","day":3,"q":"Can both signals be true, such as a stronger visitor overall and a weak same-ground record?","title":"Evidence disagreement versus impossibility"},{"id":"C16","day":3,"q":"Can we release independent outputs without leaking a held assumption into them?","title":"Cross-family dependency"}];
 bibleReviewBank=bibleReviewBank.concat([{"id":"X01","day":8,"q":"Does an apparently independent signal come from a shared data feed or copied report?","title":"Does an apparently independent signal come from a shared data feed or copied report?"},{"id":"X06","day":8,"q":"Are goals and events attributed to the correct team and event type?","title":"Are goals and events attributed to the correct team and event type?"},{"id":"X07","day":8,"q":"Does missing coverage concentrate in specific teams, leagues or event types?","title":"Does missing coverage concentrate in specific teams, leagues or event types?"},{"id":"X08","day":8,"q":"Was the information available early enough for the phase being audited?","title":"Was the information available early enough for the phase being audited?"},{"id":"X02","day":7,"q":"Can a tactical change be distinguished from the change in opponents?","title":"Can a tactical change be distinguished from the change in opponents?"},{"id":"X04","day":7,"q":"What if season averages and a relevant subgroup point in opposite directions?","title":"What if season averages and a relevant subgroup point in opposite directions?"},{"id":"X05","day":7,"q":"Did promoted or relegated sides bring comparable numbers from a different level?","title":"Did promoted or relegated sides bring comparable numbers from a different level?"},{"id":"X10","day":7,"q":"Are set-piece opportunities and conversion telling different stories?","title":"Are set-piece opportunities and conversion telling different stories?"},{"id":"X16","day":7,"q":"Are two features measuring the same underlying event?","title":"Are two features measuring the same underlying event?"},{"id":"X19","day":7,"q":"Is a neutral baseline being described as evidence of no effect?","title":"Is a neutral baseline being described as evidence of no effect?"},{"id":"X03","day":6,"q":"How does the side behave when it concedes first against an opponent of this strength?","title":"How does the side behave when it concedes first against an opponent of this strength?"},{"id":"X13","day":6,"q":"Did the team change strategy when defending an aggregate lead rather than a league lead?","title":"Did the team change strategy when defending an aggregate lead rather than a league lead?"},{"id":"X20","day":6,"q":"Could the same result have very different paths for goals, corners and cards?","title":"Could the same result have very different paths for goals, corners and cards?"},{"id":"X11","day":5,"q":"Can two rival scenarios explain the same evidence but lead to opposite outcomes?","title":"Can two rival scenarios explain the same evidence but lead to opposite outcomes?"},{"id":"X17","day":5,"q":"What visible evidence would make us reverse our favourite or just weaken it?","title":"What visible evidence would make us reverse our favourite or just weaken it?"},{"id":"X09","day":4,"q":"Could a player’s disciplinary rate change because of who he faces rather than who he is?","title":"Could a player’s disciplinary rate change because of who he faces rather than who he is?"},{"id":"X12","day":4,"q":"Are we confusing the player starting, playing any minutes and playing enough minutes?","title":"Are we confusing the player starting, playing any minutes and playing enough minutes?"},{"id":"X14","day":4,"q":"Could changed fixture spacing or venue shift only part of the forecast?","title":"Could changed fixture spacing or venue shift only part of the forecast?"},{"id":"X15","day":4,"q":"Does an injury or disciplinary report affect availability, performance or neither yet?","title":"Does an injury or disciplinary report affect availability, performance or neither yet?"},{"id":"X18","day":3,"q":"Is a published explanation using the same assumptions as the displayed outcomes?","title":"Is a published explanation using the same assumptions as the displayed outcomes?"},{"id":"X22","day":3,"q":"Do displayed percentages use the same time, units and source definitions?","title":"Do displayed percentages use the same time, units and source definitions?"},{"id":"X24","day":3,"q":"What if a contradiction remains near kickoff but only affects one family?","title":"What if a contradiction remains near kickoff but only affects one family?"},{"id":"X21","day":2,"q":"Can one component of a combined assessment become invalid after an update?","title":"Can one component of a combined assessment become invalid after an update?"},{"id":"X23","day":1,"q":"Could our evaluation unfairly exclude difficult leagues or held matches?","title":"Could our evaluation unfairly exclude difficult leagues or held matches?"}]);
@@ -251,7 +227,7 @@ function reviewReason(f){
  if(why==='TEAM_STATS_NOT_ARCHIVED'||why.startsWith('ARCHIVE_REQUIRED /teams/statistics'))return 'Current team statistics have not been verified.';
  if(why.startsWith('ARCHIVE_REQUIRED /fixtures/statistics'))return 'Statistics for a previous match still need verification.';
  if(why.startsWith('TEAM_HISTORY_CHECKPOINT'))return 'Recent team results need a fresh check.';
- if(why==='MATCH_DAY_VENUE_TIMEZONE_UNVERIFIED'&&!fixtureClock(f,Date.now()))return 'The local match day still needs confirmation.';
+ if(why==='MATCH_DAY_VENUE_TIMEZONE_UNVERIFIED'&&!fixtureClock(f,Date.now()))return 'The match date still needs confirmation.';
  if(why==='HOME_GROUND_LOCAL_DAY_UNRESOLVED')return 'The home ground is assumed, but the possible local clocks do not yet establish one match day.';
  if(why==='VENUE_CONFLICT_OR_NEUTRAL')return 'The venue evidence is conflicting or indicates a neutral ground.';
  if(why==='IDENTITY_CONFLICT')return 'The fixture details disagree across sources.';
@@ -288,7 +264,7 @@ function dayStory(f,info,now){
   const h=side(f.home_team,ctx.home),a=side(f.away_team,ctx.away);
   const titleByDay={8:'The fixture opens',7:'What the early evidence says',6:'The first read on the matchup',5:'What could change the picture',4:'Players and match conditions',3:'Checking the evidence together',2:'The latest verified picture',1:'Match-day review'};
   const before=info.state==='CLOSED',day=!before&&Number.isInteger(info.day)?info.day:null;
-  function title(){return day?'Local Day '+day+' — '+titleByDay[day]:before?'What was known before kickoff':'Local review day awaiting confirmation';}
+  function title(){return day?'Day '+day+' — '+titleByDay[day]:before?'What was known before kickoff':'Review day awaiting confirmation';}
   const body=[],sources=[];
   if(day===8){
     body.push(f.home_team+' host '+f.away_team+' in '+(f.competition||'this competition')+'. The saved kickoff is '+fmt(f.kickoff_at)+(f.venue_name?' at '+f.venue_name:'')+'. This opens the review. Form and other supporting evidence are considered from Day 7.');
@@ -388,31 +364,23 @@ function renderReview(box,f,info){
   const reviewCopyCorrections = [[/^Scout['\u2019]s schedule identifies this as a league match\.$/u,"This is a league match."],[/^Scout checked a saved league record against this fixture\. It matched the teams and kickoff; other opening checks are still unresolved\.$/u,"The saved league record agrees on the teams and kickoff. Other opening checks are still unresolved."],[/^Scout has conflicting saved fixture details\. Those details have not been confirmed\.$/u,"The saved fixture details disagree and have not been confirmed."],[/^Scout could not confirm the remaining opening checks from the records it could read\. No missing detail is assumed\.$/u,"The saved records did not confirm the remaining opening checks."],[/^The opening review could not verify this fixture against Scout['\u2019]s saved schedule\.$/u,"The opening review could not confirm this fixture against the saved schedule."],[/^Scout['\u2019]s saved fixture marks this as a neutral venue\.$/u,"The fixture record lists a neutral venue."],[/\bin Scout['\u2019]s saved standings\b/u,"in the saved standings"],[/^Scout['\u2019]s saved report for /u,"The saved report for "]];
 function customerStoryLine(line){for(const [pattern,replacement] of reviewCopyCorrections){if(pattern.test(line))return line.replace(pattern,replacement);}return line;}
 const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.isInteger(x.day)&&x.day>=1&&x.day<=8&&Array.isArray(x.facts)&&x.facts.every(y=>typeof y==='string')&&Date.parse(x.at)<Date.parse(f.kickoff_at)&&Date.parse(x.at)<=Date.now()).sort((a,b)=>a.day-b.day);
-  // Select a dated review by its venue-local review day, not by the SAST date tab.
-  const localDay=Number.isInteger(info.day)?info.day:null;
-  const current=localDay!==null?saved.find(x=>x.day===localDay):null;
-  const visibleDay=localDay;
-  const dateOnly=current?.date_basis==='MATCH_HUB_DATE_ONLY';
-  const fallback=!current&&localDay===null&&info.state==='HOLD'&&!f.venue_assumption_changed&&!f.fixture_change_hold?saved.filter(x=>x.day>=2&&x.date_basis==='MATCH_HUB_DATE_ONLY').sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0]:null;
-  if(current?.title)area.querySelector('h4').textContent=dateOnly?'Calendar-date evidence — local review day separately shown':String(current.title).replace(/^(?:Local )?Day \d+\b/i,'Local Day '+localDay);
-  if(fallback){
-    area.appendChild(node('p','Saved calendar-date evidence is available, but the venue-local review day is not yet confirmed.'));
-    for(const line of fallback.facts)area.appendChild(node('p',customerStoryLine(line)));
-    area.appendChild(node('p','Evidence saved '+fmt(fallback.at)+'.','soccer-role-form__meta'));
-  }
+  const visibleDay=Number.isInteger(info.day)?info.day:null;
+  const relevant=saved.filter(x=>info.state==='CLOSED'||(x.date_basis==='UTC_REVIEW_DATE'&&1+utcDateSerial(Date.parse(f.kickoff_at))-utcDateSerial(Date.parse(x.at))===x.day));
+  const current=visibleDay!==null?relevant.find(x=>x.day===visibleDay):null;
   if(current){
+    if(current.title)area.querySelector('h4').textContent=String(current.title).replace(/^(?:Local )?Day \d+\b/i,'Day '+visibleDay);
     for(const line of current.facts)area.appendChild(node('p',customerStoryLine(line)));
     area.appendChild(node('p','Review saved '+fmt(current.at)+'.','soccer-role-form__meta'));
   }else{
-    if(!fallback)for(const p of story.body)area.appendChild(node('p',p));
+    for(const line of story.body)area.appendChild(node('p',line));
     if(info.state!=='CLOSED')area.appendChild(node('p','No dated review has been saved for this stage yet.','soccer-role-form__meta'));
   }
-  const earlier=saved.filter(x=>x!==current&&(info.state==='CLOSED'||Number.isInteger(visibleDay)&&x.day>visibleDay));
+  const earlier=relevant.filter(x=>x!==current&&(info.state==='CLOSED'||Number.isInteger(visibleDay)&&x.day>visibleDay));
   if(earlier.length){
     const history=node('details',undefined,'soccer-role-form');
     history.appendChild(node('summary','Previous daily updates'));
     for(const item of earlier){
-      history.appendChild(node('h5',(item.date_basis==='MATCH_HUB_DATE_ONLY'?'Calendar-date evidence: ':'Local review Day '+item.day+': ')+String(item.title).replace(/^Day \d+[: –—-]+/,'')));
+      history.appendChild(node('h5',(item.date_basis==='MATCH_HUB_DATE_ONLY'?'Calendar-date evidence: ':'Review Day '+item.day+': ')+String(item.title).replace(/^Day \d+[: –—-]+/,'')));
       for(const line of item.facts)history.appendChild(node('p',customerStoryLine(line)));
       history.appendChild(node('p','Review saved '+fmt(item.at)+'.','soccer-role-form__meta'));
     }
@@ -639,7 +607,7 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
           detailId='';
           if(query)populateCompetitionFilter();
           render();
-          announce(tabLabel(offset)+' selected — SAST calendar');
+          announce(tabLabel(offset)+' selected — UTC calendar');
         });
         root.appendChild(b);
       })(i===8?-1:i);
@@ -728,7 +696,7 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     var table=node('table',undefined,'fixture-table');
     var thead=node('thead');
     var hr=node('tr');
-    ['Fixture','Competition','Kickoff (SAST / venue local)','Local review stage','Status / Evidence',''].forEach(function(t){hr.appendChild(node('th',t));});
+    ['Fixture','Competition','Kickoff (UTC)','Review stage','Status / Evidence',''].forEach(function(t){hr.appendChild(node('th',t));});
     thead.appendChild(hr);
     table.appendChild(thead);
 
@@ -746,8 +714,8 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
       teams.appendChild(teamWrap);
 
       var comp=node('td',competitionLabel(f),'fixture-competition');comp.setAttribute('data-label','Competition');comp.title=competitionLabel(f);
-      var ko=node('td',undefined,'fixture-card__kickoff');ko.setAttribute('data-label','Kickoff');ko.appendChild(node('div',fmt(fixtureKickoff(f))));var local=venueLocalKickoff(f,Date.now());if(local)ko.appendChild(node('div',local,'fixture-local-kickoff'));
-      var st=node('td',undefined,'fixture-card__stage');st.setAttribute('data-label','Local review stage');st.appendChild(node('span',info.stateLabel,stateClass(info.state)));
+      var ko=node('td',undefined,'fixture-card__kickoff');ko.setAttribute('data-label','Kickoff');ko.appendChild(node('div',fmt(fixtureKickoff(f))));
+      var st=node('td',undefined,'fixture-card__stage');st.setAttribute('data-label','Review stage');st.appendChild(node('span',info.stateLabel,stateClass(info.state)));
       var sum=node('td',undefined,'fixture-card__summary');sum.setAttribute('data-label','Status / Evidence');
       if(finalVisible)sum.appendChild(node('strong','Match Outlook: '+pickText(f),'fixture-expected-outcome'));
       else sum.appendChild(node('strong',info.state==='CLOSED'?(f.historical_score?'Match completed':'No active outcome'):info.state==='HOLD'?(reviewReason(f)||'The match-day checks are incomplete.'):'Review in progress; no final outcome','fixture-expected-outcome'));
@@ -1279,10 +1247,10 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     back.type='button';
     back.addEventListener('click',function(){var restoreY=listScrollY;detailId='';renderFixtures();if(restoreY!==null)requestAnimationFrame(function(){window.scrollTo({top:restoreY,left:0,behavior:'auto'});listScrollY=null;});});
     var title=node('h2',undefined,'fixture-detail__title');title.appendChild(renderTeamPair(f));
-    box.append(back,title,node('p',competitionLabel(f)),node('p','Kickoff (SAST): '+fmt(fixtureKickoff(f))));
+    box.append(back,title,node('p',competitionLabel(f)),node('p','Kickoff (UTC): '+fmt(fixtureKickoff(f))));
     box.appendChild(node('p',isUpcoming(f)?'Upcoming pre-match fixture':'History / Results — started or completed; no new outcome is created after kickoff.'));
-    var local=venueLocalKickoff(f,Date.now());if(local)box.appendChild(node('p',local));var assumption=venueAssumptionNote(f);if(assumption)box.appendChild(node('p',assumption,'fixture-evidence'));
-    box.appendChild(node('p','Local review status: '+info.stateLabel+'.'));
+    var assumption=venueAssumptionNote(f);if(assumption)box.appendChild(node('p',assumption,'fixture-evidence'));
+    box.appendChild(node('p','Review status: '+info.stateLabel+'.'));
     renderReview(box,f,info);
     const review=marketReview(info,progressive,data?.progressive_market_groups_v1);
     if(isArchivedSchedule(f)&&!progressive&&!(review?.assigned.length&&info.day>=2&&info.day<=7)){
@@ -1358,9 +1326,8 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
   function render(){
     if(!data)return;
     clearTimeout(lifecycleTimer);
-    var now=Date.now(),next=windowBase().getTime()+43200000,zones=new Set();
-    data.fixtures.forEach(function(f){var at=Date.parse(fixtureKickoff(f));if(at>now&&isUpcoming(f)){next=Math.min(next,at);var c=fixtureClock(f,now);if(c)c.zones.forEach(z=>zones.add(z));}});
-    zones.forEach(function(z){try{var day=localDateSerial(now,z),lo=now,hi=now+27*3600000;while(hi-lo>500){var mid=Math.floor((lo+hi)/2);if(localDateSerial(mid,z)===day)lo=mid;else hi=mid;}next=Math.min(next,hi);}catch(_){}});
+    var now=Date.now(),next=(utcDateSerial(now)+1)*86400000;
+    data.fixtures.forEach(function(f){var at=Date.parse(fixtureKickoff(f));if(at>now&&isUpcoming(f))next=Math.min(next,at);});
     lifecycleTimer=setTimeout(function(){render();},Math.max(1,next-Date.now()));
     renderDayTabs();
     renderFunnel();
@@ -1474,7 +1441,7 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     $('edgemind-panel').hidden=true;
     $('legend-panel').hidden=false;
     $('freshness-indicator').textContent='Calendar refreshed '+fmt(data.last_success_at||data.source_observed_at)+' · Latest saved outcome (all dates): '+(data.predictions_saved_at?fmt(data.predictions_saved_at):'none in this cycle');
-    $('evidence-notice').textContent=live?'Calendar dates and main kickoff times are SAST. Local review days follow the venue clock (Day 1 = local match day); they can differ between fixtures on the same SAST date. Venue assumptions are identified. Saved outcomes remain unchanged; results are added afterward.':'Saved historical test evidence · Source date '+ymd(data.source_observed_at)+'. Today follows the current SAST date; use History for past fixtures.';
+    $('evidence-notice').textContent=live?'Kickoff dates, review days and final releases use UTC. Day 1 starts at 00:00 UTC on the kickoff date.':'Saved historical test evidence · Source date '+ymd(data.source_observed_at)+'. Today follows the current UTC date; use History for past fixtures.';
     $('hub-subtitle').textContent=live?'Worldwide football fixtures · Outcomes shown only where supported':'UEFA Nations League · Real saved test evidence';
     var accuracy=$('live-accuracy');accuracy.hidden=!live;
     if(live)renderLiveSummary(accuracy);

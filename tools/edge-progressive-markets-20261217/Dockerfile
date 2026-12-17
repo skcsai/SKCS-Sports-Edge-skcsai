@@ -4,7 +4,7 @@ RUN echo '68ea57123f3f4f7724d064ad036857c669058183124c2acecba2605bab6fe9f6  publ
 COPY sports-match-hub.html public/sports-match-hub.html
 COPY sports-match-hub-evidence.js public/js/sports-match-hub-evidence.js
 COPY nations-league.js api/evidence/nations-league.js
-COPY progressive-market-view.cjs progressive-market-policy.cjs lib/
-COPY progressive-market-view.test.cjs progressive-market-view.cjs progressive-market-policy.cjs sports-match-hub-evidence.js nations-league.js /tmp/skcs-ui-proofs/
+COPY progressive-market-view.cjs progressive-market-policy.cjs utc-release-view.cjs lib/
+COPY utc-release-view.cjs progressive-market-view.test.cjs progressive-market-view.cjs progressive-market-policy.cjs sports-match-hub-evidence.js nations-league.js /tmp/skcs-ui-proofs/
 RUN cd /tmp/skcs-ui-proofs && node --check nations-league.js && node --check sports-match-hub-evidence.js && node --test progressive-market-view.test.cjs
 RUN printf 'PINNED_EDGE_TIMELINE_MODULE:' && find /usr/src/app -type f -iname '*timelinePlayerMarketProjection*' -not -path '*/node_modules/*' -print && printf ':END_PINNED_EDGE_TIMELINE_MODULE\n'
