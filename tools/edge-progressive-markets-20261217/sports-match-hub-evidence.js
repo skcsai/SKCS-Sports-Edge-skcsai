@@ -482,16 +482,53 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
       f.venue_assumption_changed||(f.current_kickoff_at&&Date.parse(f.current_kickoff_at)!==kickoff))return null;
     return p;
   }
-  function renderProgressiveMarkets(f,p){
+  const marketReviewTitles={8:'Fixture foundation',7:'Goals and scoring',6:'Corners',5:'Cards, discipline and penalties',4:'Halves and timing',3:'Player markets',2:'Results, handicaps and combinations',1:'Final assessment of all 42 market families'};
+
+  function marketReview(info,p,allocation){
+    if(!info.publisher||!Number.isInteger(info.day)||!marketReviewTitles[info.day])return null;
+    const assigned=allocation?.[info.day]||[];
+    const markets=Object.keys(p?.market_probabilities||{});
+    return {title:marketReviewTitles[info.day],assigned,available:assigned.filter(key=>markets.includes(key)),earlier:markets.filter(key=>!assigned.includes(key))};
+  }
+
+  function marketFamilyName(key){
+    return marketRegistry?.families?.find(item=>item.id===key)?.label||key.split('_').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+  }
+
+  function marketReviewSummary(f,info,p){
+    const review=marketReview(info,p,data?.progressive_market_groups_v1);
+    if(!review)return null;
+    const section=node('section',undefined,'fixture-evidence');
+    section.appendChild(node('strong',review.title));
+    if(info.day<2||info.day>7)return section;
+    const summary=review.assigned.length
+      ?review.available.length+' of '+review.assigned.length+' families have a saved estimate for this review.'
+      :'This review has no verified estimates yet.';
+    section.appendChild(node('p',summary+(review.earlier.length?' Earlier reviews have '+review.earlier.length+' available.':'')));
+    const details=node('details',undefined,'fixture-market-family');
+    details.appendChild(node('summary','View '+review.title.toLowerCase()+' markets','fixture-market-family__summary'));
+    details.addEventListener('toggle',function loadMarketReview(){
+      if(!details.open)return;
+      details.appendChild(renderProgressiveMarkets(f,p,review));
+      details.removeEventListener('toggle',loadMarketReview);
+    });
+    section.appendChild(details);
+    return section;
+  }
+
+  function renderProgressiveMarkets(f,p,review){
     var wrap=node('section',undefined,'fixture-market-tabs');
     wrap.setAttribute('aria-label','Provisional market estimates');
     wrap.appendChild(node('h3','Provisional market estimates','fixture-probabilities__title'));
-    wrap.appendChild(node('p','These are pre-match estimates, not a final outcome. Earlier estimates stay visible as new markets are reviewed.','fixture-evidence'));
     var catalogue=node('div',undefined,'fixture-market-catalogue');
-    var registry=marketRegistry&&Array.isArray(marketRegistry.families)?marketRegistry.families:[];
-    Object.entries(p.market_probabilities).forEach(function(entry){
-      var family=registry.find(function(m){return m.id===entry[0];});
-      var heading=family?.label||entry[0].split('_').map(function(w){return w[0].toUpperCase()+w.slice(1);}).join(' ');
+    const probabilities=p?.market_probabilities||{};
+    function renderFamily(key){
+      var entry=[key,probabilities[key]];
+      var heading=marketFamilyName(key);
+      if(!entry[1]){
+        catalogue.appendChild(node('p',heading+' — awaiting verified estimate','fixture-evidence'));
+        return;
+      }
       var details=node('details',undefined,'fixture-market-family fixture-market-family--available');
       var summary=node('summary',heading,'fixture-market-family__summary');
       var grid=node('div',undefined,'fixture-probabilities__grid');
@@ -499,7 +536,19 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
         if(Number.isFinite(x.probability_pct)&&x.probability_pct>=0&&x.probability_pct<=100)grid.appendChild(marketProbabilityCard(x.code,x.label||selectionLabel(entry[0],x.code,f),x.probability_pct,false));
       });
       if(grid.childNodes.length){details.append(summary,grid);catalogue.appendChild(details);}
-    });
+    }
+    if(review){
+      if(review.assigned.length){
+        catalogue.appendChild(node('h4',review.title));
+        review.assigned.forEach(renderFamily);
+      }
+      if(review.earlier.length){
+        catalogue.appendChild(node('h4','Available from earlier reviews'));
+        review.earlier.forEach(renderFamily);
+      }
+    }else{
+      Object.keys(probabilities).forEach(renderFamily);
+    }
     wrap.appendChild(catalogue);
     return wrap;
   }
@@ -683,10 +732,12 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     thead.appendChild(hr);
     table.appendChild(thead);
 
+    const now=Date.now();
     rows.forEach(function(f,index){
       var body=node('tbody',undefined,'fixture-card');
-      var info=stageFor(f);
+      var info=reviewStage(f,now);
       var finalVisible=showFinalOutcome(f,info);
+      var provisional=progressiveFor(f,info,now);
       var tr=node('tr',undefined,'fixture-card__overview');
       var teams=node('td',undefined,'fixture-card__teams');
       teams.setAttribute('data-label','Fixture');
@@ -709,7 +760,11 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
         var confidence=publishedConfidence(f);
         sum.appendChild(node('div','Match Result Confidence: '+(confidence===null?'—':confidence.toFixed(2)+'%'),'fixture-evidence'));
       }
-      sum.append(node('span',finalVisible||info.state==='CLOSED'?summaryText(f):info.state==='HOLD'?'Open the fixture to review the available evidence.':'Open the fixture to see the evidence available for this review.','fixture-summary'));
+      const dailyMarkets=marketReviewSummary(f,info,provisional);
+      if(dailyMarkets)sum.appendChild(dailyMarkets);
+      if(!dailyMarkets||finalVisible||info.state==='CLOSED'||info.state==='HOLD'){
+        sum.append(node('span',finalVisible||info.state==='CLOSED'?summaryText(f):'Open the fixture to review the available evidence.','fixture-summary'));
+      }
       var action=node('td');action.setAttribute('data-label','Action');action.className='fixture-table__action-cell';
       var btn=node('button','View fixture','btn btn--ghost');
       btn.type='button';
@@ -1229,7 +1284,8 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
     var local=venueLocalKickoff(f,Date.now());if(local)box.appendChild(node('p',local));var assumption=venueAssumptionNote(f);if(assumption)box.appendChild(node('p',assumption,'fixture-evidence'));
     box.appendChild(node('p','Local review status: '+info.stateLabel+'.'));
     renderReview(box,f,info);
-    if(isArchivedSchedule(f)&&!progressive){
+    const review=marketReview(info,progressive,data?.progressive_market_groups_v1);
+    if(isArchivedSchedule(f)&&!progressive&&!(review?.assigned.length&&info.day>=2&&info.day<=7)){
       box.appendChild(node('p','There is no recorded pre-match outlook for this fixture.','fixture-detail__note'));
       return box;
     }
@@ -1252,7 +1308,10 @@ const saved=Object.values(f.bible_v2?.daily_stories_v1||{}).filter(x=>x&&Number.
       box.appendChild(ol);
     }
     if(info.publisher&&!finalVisible){
-      if(progressive){box.appendChild(renderProgressiveMarkets(f,progressive));return box;}
+      if(progressive||(review?.assigned.length&&info.day>=2&&info.day<=7)){
+        box.appendChild(renderProgressiveMarkets(f,progressive,review));
+        return box;
+      }
       box.appendChild(node('p',info.state==='PROVISIONAL'?'Provisional review. No final outcome is published.':info.state==='CLOSED'?'No saved graded outcome is available for this fixture.':'No final outcome is published for this stage.','fixture-detail__note'));
       return box;
     }

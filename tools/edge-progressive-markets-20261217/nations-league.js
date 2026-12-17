@@ -35,6 +35,7 @@ function customerView(snapshot){
  if(live){
    require('../../lib/edge-cycle.cjs')(view);
    require('../../lib/progressive-market-view.cjs').attach(view.fixtures,fixtures,Date.now());
+   view.progressive_market_groups_v1=require('../../lib/progressive-market-policy.cjs').STAGES;
    require('../../lib/acca-cycle-view.cjs')(view,Date.now());
    view.source_view_sha256=snapshot.view_sha256;
    delete view.view_sha256;

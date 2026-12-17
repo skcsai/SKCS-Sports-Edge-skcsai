@@ -61,6 +61,17 @@ test('Actual patched client renders provisional markets, never a final pick capt
  const info=reviewStage(r,now);
  A.equal(info.day,7);
  const p=progressiveFor(r,info,now);A.ok(p);const out=raw(renderProgressiveMarkets(r,p));
+ const groups=vm.runInContext('marketReview',ctx);
+ for(const day of [7,6,5,4,3,2]){
+  const review=groups({publisher:true,day},p,P.STAGES);
+  A.deepEqual(review.assigned,P.STAGES[day]);
+  A.equal(review.available.length,day===7?1:0);
+  A.equal(review.earlier.length,day===7?0:1);
+ }
+ const corners=groups({publisher:true,day:6},p,P.STAGES);
+ const ordered=raw(renderProgressiveMarkets(r,p,corners));
+ A.match(ordered,/awaiting verified estimate/);
+ A.ok(ordered.indexOf('Available from earlier reviews')<ordered.indexOf('Over 2.5 73.1'));
  A.match(out,/Provisional market estimates/);A.match(out,/Over 2.5 73.1/);
  A.doesNotMatch(out,/Corners|Final Outcome:|Match Outlook:/);
  for(const [fixture,at] of [
@@ -123,6 +134,7 @@ test('Actual API route serves progressive list and detail from one signed snapsh
   if(path==='../../lib/edge-cycle.cjs')return view=>{view.fixtures=view.fixtures.map(({progressive_markets_v1,...r})=>r);};
   if(path==='../../lib/acca-cycle-view.cjs')return ()=>{};
   if(path==='../../lib/progressive-market-view.cjs')return V;
+  if(path==='../../lib/progressive-market-policy.cjs')return P;
   if(path==='../../lib/soccerLiveWebsite')return {loadLiveSnapshot:()=>({schema_version:'soccer-live-run-v1',fixtures:[raw],view_sha256:hash}),digest:x=>require('node:crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex')};
   throw Error('Unexpected '+path);
  };
@@ -133,6 +145,7 @@ test('Actual API route serves progressive list and detail from one signed snapsh
  for(const query of [{},{fixture_id:raw.fixture_id}]){
   const body=await module.exports({query}),r=body.fixtures[0];
   A.equal(body.source_view_sha256,hash);
+  A.deepEqual(body.progressive_market_groups_v1,P.STAGES);
   A.equal(r.progressive_markets_v1.market_probabilities.total_goals[0].code,'O2.5');
   A.equal(r.status,'HELD');A.equal(r.prediction_record_sha256,undefined);
  }
