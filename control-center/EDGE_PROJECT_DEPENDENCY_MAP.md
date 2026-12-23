@@ -467,7 +467,7 @@ Next action: Remain inside SOCCER-MARKETS-001. Treat W7 Same Match 4/6/8 as the 
 
 ## EDGE-FOOTBALL-BIBLE-002 — New Football Bible v2 - Edge Countdown and Publication
 
-Status: PROPOSED
+Status: IN_PROGRESS
 Governed by: EDGE-FOOTBALL-BIBLE-002
 Blocked by: SEM-GOV-001D-UI2
 Blocks: none
