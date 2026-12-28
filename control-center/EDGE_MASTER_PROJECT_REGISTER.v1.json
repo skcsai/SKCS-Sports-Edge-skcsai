@@ -4,7 +4,7 @@
   "generated_at": "2026-07-05",
   "source_ledger": "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json",
   "project_policy": "The Master Project Register owns project/workstream truth. Exact project_id to ledger.task_id overlaps must mirror canonical Control Center sequencing state. Files are assets, not automatically projects.",
-  "project_count": 63,
+  "project_count": 64,
   "projects": [
     {
       "project_id": "ECC-001",
@@ -991,7 +991,7 @@
         "Control Center sequencing bypass"
       ],
       "recommended_order": 17,
-      "next_action": "EOPS-001-A1 TESTED. Keep EOPS-001 parent governance gates unchanged. Any live Azure canary/deployment or subsequent migration stage requires a separately registered and authorized child project.",
+      "next_action": "EOPS-001-A1 remains TESTED. Owner-authorized continuation EOPS-001-A2 IN_PROGRESS; parent governance gates unchanged.",
       "owner_note": "Bootstrapped from the canonical Edge Control Center ledger. Exact task-ID overlaps mirror ledger sequencing state.",
       "last_updated": "2026-11-08",
       "governed_by_control_task_id": "EOPS-001",
@@ -4398,6 +4398,86 @@
         "28 Dec 2026 02:17 UTC actual signed-in Match Hub fresh browser verified three six-leg/two twelve-leg ACCAs, 47 eligible fixtures and 48 matched current offer fixtures, 02:00 odds receipt 25/25 leagues, 56 HTTP/28 data, cumulative 168/5000. Actual UI reload at 02:17 HTTP200 23.638s, list memo miss 21.732s, earlier 02:16 miss 12.330s, later prewarm cached. Cold speed not passed. ACR df79 no-push actual 9540-row source identical frozen output SHA959ca572be4ffbb224d614eb4f87d39fbe1c3c52596b28944037c8a659ea24fc after skipping closed-fixture publication calculation, baseline2520ms/candidate2592ms; reject performance candidate, no deploy. Live web app 0.5CPU/1GB separate from publisher 2CPU/4GB; Azure 40min observed peak98% CPU includes prior revision, not proof current capacity alone. Investigate source-generation projection and strict timed expiry without weakening evidence checks. No production changes. 28 Dec 2026 02:19 UTC authenticated migration readiness audit continued under Sentinel_1fc7ec098a788191bc9a623ec0f33ffb, no production cutover. Earlier C12 console 19 Dec 19:49 UTC C12_READY private_db=true verified_tls=true identity_links=1 profile_reads=linked-function-only profile_writes=denied prediction_writes=denied external_id=true frontend_baseline=49/49. C12 environment is internal public network disabled; full FQDN DNS ENOTFOUND from Windows and in-network, not DB failure. Existing C8 smoke manual job with identity None and no env/credentials was used via execution-only override; server saved template unchanged. First actual sqnuqc9 terminal Failed fetch error; distinct diagnostic jamye5d Succeeded 02:16:42, FQDN ENOTFOUND, same environment short name HTTP200 ready=true. Final scoped no-identity read-only rakk9oh Succeeded 02:19:16, exact override 90d3b0e62ae08116e0f12a9fd846d15932bde42dce7ad15400454177ec88046, ready HTTP200 true, /c12/me and /api/user/profile unauthenticated HTTP401. No customer rows read, no schema or access changes, no provider/AI calls, no saved job change. Existing private C12 component operational; current public C14 website still separately depends on Supabase. Before cutover verify signed-in customer identity/profile/subscription parity and exact Azure-only route from current website with authorization; no firewall/public DNS weakening."
       ],
       "startable": true
+    },
+    {
+      "project_id": "EOPS-001-A2",
+      "project_name": "Azure Migration Continuation - Remove Remaining Supabase Runtime Dependency",
+      "category": "Deployment and Operations",
+      "description": "Complete the previously incomplete Azure migration for the existing Edge public application, preserving live Scout evidence, predictions, grades, customer identity/access and subscriptions. Reuse the verified private Azure PostgreSQL and C12 linked-account service/least-privilege implementation, reconcile actual data and authentication semantics, produce an isolated current-image rehearsal and costed private-network/public-ingress transition, then cut over only when all security, data, rollback, login and actual browser parity checks pass. Do not expand provider/model budgets, change schedulers, expose the database, delete Supabase or clear other governance gates before requisite verification.",
+      "priority": "critical",
+      "startable": false,
+      "blocked_by": [
+        "EOPS-001-A1"
+      ],
+      "blocks": [],
+      "affected_layers": [
+        "deployment",
+        "operations",
+        "environment",
+        "security-boundary",
+        "cost-control"
+      ],
+      "related_contracts": [
+        "control-center/ESEC-001_I1_FAIL_CLOSED_AUTHENTICATION_AND_CREDENTIAL_BOUNDARY_IMPLEMENTATION.v1.md",
+        "control-center/EST-001_SUPABASE_STORAGE_AND_FIP_RETENTION_CONTRACT.v1.md"
+      ],
+      "completion_definition": "Only close after all proof requirements pass against actual Azure and actual signed-in public website; no stale legacy dependency or data loss, no bypass of parent security/storage gates. Legacy Supabase is retained safely until separately verified retirement.",
+      "proof_required": [
+        "Exact current production image, app configuration and legacy dependency inventory bound to evidence",
+        "Current private Azure database and linked identity/profile/subscription ownership, schema and count/entitlement parity verified without exposing personal records",
+        "Current Edge login, registration/plan, subscriptions and insights routes mapped and tested; all unauthorized access denied",
+        "Current Match Hub, Accuracy and preserved predictions/grades verified unchanged in an isolated Azure rehearsal",
+        "All public ingress/network requirements and incremental Azure costs/rollback documented and within owner-approved budget or separately approved",
+        "No remaining live dependency on Supabase needed for public customer access or operational evidence, no unsafe fallbacks or stale credential use",
+        "Exact production deployment rollback and signed-in customer browser flow independently verified, including correct access levels and availability",
+        "Historical collection and daily Scout/Edge jobs unaffected, no new paid API Sports or model calls by this migration"
+      ],
+      "current_evidence": [
+        "Owner Stephen explicitly authorized immediate completion on 28 Dec 2026 04:25 SAST Sentinel_7b3fbab52848819194ee066658c090ae, after the verified discovery of remaining Supabase dependencies. This is continuation of existing Azure migration, not a new unrelated project. No approval to exceed budget or weaken security.",
+        "Edge main 866dce77ab8fad24322a31fb8ef10251a915cb20 records exact C14 legacy dependency audit and private C12 readiness. C12 no-identity rakk9oh 02:19 UTC succeeded, /ready 200 true, /c12/me and profile 401; existing saved smoke template unchanged. Full private FQDN DNS ENOTFOUND but same-environment short name verified. Current public C14 environment has no VNet integration; C12 environment internal. No cutover yet."
+      ],
+      "next_action": "Implement private Azure-only current-image candidate and compare linked-account/profile/subscription access against the current signed-in path; determine costed reachable public ingress without weakening private database restrictions; no live switch until safe.",
+      "owner_note": "Owner approved completion 2026-12-28 04:25 SAST. EOPS-001 parent and A1 status preserved. New resource costs require cost/budget verification; no AI/provider spend or duplicate jobs.",
+      "last_updated": "2026-12-28",
+      "current_status": "IN_PROGRESS",
+      "why_it_matters": "The public site still relies on a legacy external database after the earlier Azure migration; customer access and production stability must be preserved while removing that dependency.",
+      "related_tasks": [
+        "EOPS-001",
+        "EOPS-001-A1",
+        "ESEC-001",
+        "EST-001",
+        "EDGE-FOOTBALL-BIBLE-002"
+      ],
+      "related_files": [
+        "backend/server-express.js",
+        "backend/database.js",
+        "api/auth/me.js",
+        "backend/startupMode.js",
+        "control-center/EDGE_MASTER_PROJECT_REGISTER.v1.json",
+        "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json",
+        "control-center/EDGE_PROJECT_BACKLOG.md",
+        "control-center/EDGE_PROJECT_DEPENDENCY_MAP.md"
+      ],
+      "related_tables": [
+        "profiles",
+        "subscriptions",
+        "c11_rehearsal.identity_links"
+      ],
+      "known_issues": [
+        "Current C14 public environment lacks private VNet integration; C12 service is internal.",
+        "Prior C12 readiness is verified but current C14 signed-in parity and subscription migration are not yet proven."
+      ],
+      "required_decisions": [
+        "Select exact public ingress path and verify incremental Azure cost before production deployment."
+      ],
+      "risks_if_ignored": [
+        "Customer lockout",
+        "Subscription access mismatch",
+        "Exposing private database or losing data",
+        "Unexpected overlapping Azure costs"
+      ],
+      "recommended_order": 54,
+      "governed_by_control_task_id": "EOPS-001-A2"
     }
   ]
 }

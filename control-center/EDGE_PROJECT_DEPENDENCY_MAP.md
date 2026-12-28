@@ -471,3 +471,10 @@ Status: IN_PROGRESS
 Governed by: EDGE-FOOTBALL-BIBLE-002
 Blocked by: SEM-GOV-001D-UI2
 Blocks: none
+
+## EOPS-001-A2 - Azure Migration Continuation - Remove Remaining Supabase Runtime Dependency
+
+Status: IN_PROGRESS
+Governed by: EOPS-001-A2
+Blocked by: EOPS-001-A1
+Blocks: none

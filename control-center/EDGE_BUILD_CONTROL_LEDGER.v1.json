@@ -1005,7 +1005,7 @@
       "open_gaps": [
         "Operational command reachability and current-use status not yet classified"
       ],
-      "next_action": "EOPS-001-A1 TESTED. Keep EOPS-001 parent governance gates unchanged. Any live Azure canary/deployment or subsequent migration stage requires a separately registered and authorized child project.",
+      "next_action": "EOPS-001-A1 remains TESTED. Owner-authorized continuation EOPS-001-A2 IN_PROGRESS; parent governance gates unchanged.",
       "owner_note": "Render suspension/deployment state must not be confused with local runtime correctness.",
       "last_updated": "2026-11-08"
     },
@@ -4237,6 +4237,67 @@
       "next_action": "Continue the existing approved Azure football evidence and publication repair. Verify scoped provisional outcomes and authenticated Match Hub before widening. Preserve historical predictions, grades, current collectors and all independent market evidence checks. Unrelated legacy gates remain unchanged.",
       "owner_note": "Stephen Fynn / Edge forecasting and publication",
       "last_updated": "2026-12-23"
+    },
+    {
+      "task_id": "EOPS-001-A2",
+      "task_name": "Azure Migration Continuation - Remove Remaining Supabase Runtime Dependency",
+      "workstream": "Deployment and Operations",
+      "description": "Complete the previously incomplete Azure migration for the existing Edge public application, preserving live Scout evidence, predictions, grades, customer identity/access and subscriptions. Reuse the verified private Azure PostgreSQL and C12 linked-account service/least-privilege implementation, reconcile actual data and authentication semantics, produce an isolated current-image rehearsal and costed private-network/public-ingress transition, then cut over only when all security, data, rollback, login and actual browser parity checks pass. Do not expand provider/model budgets, change schedulers, expose the database, delete Supabase or clear other governance gates before requisite verification.",
+      "priority": "critical",
+      "startable": false,
+      "blocked_by": [
+        "EOPS-001-A1"
+      ],
+      "blocks": [],
+      "affected_layers": [
+        "deployment",
+        "operations",
+        "environment",
+        "security-boundary",
+        "cost-control"
+      ],
+      "related_contracts": [
+        "control-center/ESEC-001_I1_FAIL_CLOSED_AUTHENTICATION_AND_CREDENTIAL_BOUNDARY_IMPLEMENTATION.v1.md",
+        "control-center/EST-001_SUPABASE_STORAGE_AND_FIP_RETENTION_CONTRACT.v1.md"
+      ],
+      "completion_definition": "Only close after all proof requirements pass against actual Azure and actual signed-in public website; no stale legacy dependency or data loss, no bypass of parent security/storage gates. Legacy Supabase is retained safely until separately verified retirement.",
+      "proof_required": [
+        "Exact current production image, app configuration and legacy dependency inventory bound to evidence",
+        "Current private Azure database and linked identity/profile/subscription ownership, schema and count/entitlement parity verified without exposing personal records",
+        "Current Edge login, registration/plan, subscriptions and insights routes mapped and tested; all unauthorized access denied",
+        "Current Match Hub, Accuracy and preserved predictions/grades verified unchanged in an isolated Azure rehearsal",
+        "All public ingress/network requirements and incremental Azure costs/rollback documented and within owner-approved budget or separately approved",
+        "No remaining live dependency on Supabase needed for public customer access or operational evidence, no unsafe fallbacks or stale credential use",
+        "Exact production deployment rollback and signed-in customer browser flow independently verified, including correct access levels and availability",
+        "Historical collection and daily Scout/Edge jobs unaffected, no new paid API Sports or model calls by this migration"
+      ],
+      "current_evidence": [
+        "Owner Stephen explicitly authorized immediate completion on 28 Dec 2026 04:25 SAST Sentinel_7b3fbab52848819194ee066658c090ae, after the verified discovery of remaining Supabase dependencies. This is continuation of existing Azure migration, not a new unrelated project. No approval to exceed budget or weaken security.",
+        "Edge main 866dce77ab8fad24322a31fb8ef10251a915cb20 records exact C14 legacy dependency audit and private C12 readiness. C12 no-identity rakk9oh 02:19 UTC succeeded, /ready 200 true, /c12/me and profile 401; existing saved smoke template unchanged. Full private FQDN DNS ENOTFOUND but same-environment short name verified. Current public C14 environment has no VNet integration; C12 environment internal. No cutover yet."
+      ],
+      "next_action": "Implement private Azure-only current-image candidate and compare linked-account/profile/subscription access against the current signed-in path; determine costed reachable public ingress without weakening private database restrictions; no live switch until safe.",
+      "owner_note": "Owner approved completion 2026-12-28 04:25 SAST. EOPS-001 parent and A1 status preserved. New resource costs require cost/budget verification; no AI/provider spend or duplicate jobs.",
+      "last_updated": "2026-12-28",
+      "status": "IN_PROGRESS",
+      "affected_files": [
+        "backend/server-express.js",
+        "backend/database.js",
+        "api/auth/me.js",
+        "backend/startupMode.js",
+        "control-center/EDGE_MASTER_PROJECT_REGISTER.v1.json",
+        "control-center/EDGE_BUILD_CONTROL_LEDGER.v1.json",
+        "control-center/EDGE_PROJECT_BACKLOG.md",
+        "control-center/EDGE_PROJECT_DEPENDENCY_MAP.md"
+      ],
+      "affected_tables": [
+        "profiles",
+        "subscriptions",
+        "c11_rehearsal.identity_links"
+      ],
+      "open_gaps": [
+        "Public C14 to private Azure route not implemented; current authenticated parity pending.",
+        "Legacy insights and plan selection still reference Supabase; verify required behavior."
+      ]
     }
   ]
 }
