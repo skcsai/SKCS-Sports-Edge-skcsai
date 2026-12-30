@@ -185,14 +185,17 @@ test('project register mirrors SEM-GOV-001D-HOME1', () => {
   assert.equal(project.current_status, 'TESTED');
 });
 
-test('official business social profiles are linked safely from the home footer', () => {
+test('official business social profiles are linked safely from the home footer as accessible logos', () => {
   const html = read('public/index.html');
   const footer = html.match(/<footer class="home-footer">[\s\S]*?<\/footer>/)[0];
-  const row = footer.match(/<p class="home-footer__links" aria-label="Official SKCS social profiles">[\s\S]*?<\/p>/)[0];
+  const row = footer.match(/<p class="home-footer__links home-footer__social" aria-label="Official SKCS social profiles">[\s\S]*?<\/p>/)[0];
   const expected = {"Facebook":"https://www.facebook.com/profile.php?id=61598374435822","Instagram":"https://www.instagram.com/skcsaisportsedge/","LinkedIn":"https://www.linkedin.com/company/skcs-ai-sports-edge/","YouTube":"https://www.youtube.com/@SKCSAISportsEdge"};
   assert.equal((row.match(/<a /g) || []).length, 4);
+  assert.equal((row.match(/<svg /g) || []).length, 4);
   for (const [name,url] of Object.entries(expected)) {
-    assert.ok(row.includes('href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '</a>'));
+    assert.ok(row.includes('href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="' + name + ' (opens in a new tab)" title="' + name + '"><svg'));
   }
-  assert.doesNotMatch(row, /tiktok|<script|<iframe/i);
+  assert.equal((row.match(/width="30" height="30" aria-hidden="true" focusable="false"/g)||[]).length,4);
+  assert.doesNotMatch(row, /tiktok|<script|<iframe|<image|https?:.*\.svg/i);
+  assert.match(read('public/css/home-page.css'), /\.home-footer__social-link \{[^}]*width: 44px; height: 44px;/);
 });

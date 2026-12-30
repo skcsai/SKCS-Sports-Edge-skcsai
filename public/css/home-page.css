@@ -670,3 +670,10 @@ body.home-page {
     scroll-behavior: auto !important;
   }
 }
+
+/* Official social profile marks: locally embedded SVG, no external requests. */
+.home-footer__social { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.4rem; }
+.home-footer__social-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; }
+.home-footer__social-link svg { display: block; flex: none; }
+.home-footer__social-link:hover { background: rgba(255,255,255,0.09); }
+.home-footer__social-link:focus-visible { outline: 2px solid var(--home-accent-blue); outline-offset: 2px; }
