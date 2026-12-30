@@ -48,7 +48,7 @@ Under POPIA and GDPR, you have the following rights regarding your personal data
 - The Right to Restrict Processing: You can ask us to suspend the processing of your data.
 - The Right to Data Portability: You can request a copy of your data in a structured, machine-readable format.
 - The Right to Object: You can object to our processing of your data for direct marketing purposes.
-To exercise any of these rights, please email us at privacy@skcs.co.za. We will respond to your request within 30 days.
+To exercise any of these rights, please email us at privacy@skcsai.co.za. We will respond to your request within 30 days.
 
 9. Data Security
 We have implemented robust technical and organisational security measures designed to protect your personal data from accidental loss, unauthorised access, alteration, or disclosure. This includes SSL encryption, secure server hosting, and strict access controls for our staff. However, please remember that no method of transmission over the internet or electronic storage is 100% secure.
@@ -61,9 +61,9 @@ We may update this Privacy Policy from time to time to reflect changes in our pr
 
 12. Contact Information
 If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your data, please contact our Information Officer at:
-Email: privacy@skcs.co.za
+Email: privacy@skcsai.co.za
 
-General Support: support@skcs.co.za
+General Support: support@skcsai.co.za
 
 SKCS AI Sports Edge (Pty) Ltd
 20 Lotus Road, Northdale, Pietermaritzburg, KwaZulu-Natal

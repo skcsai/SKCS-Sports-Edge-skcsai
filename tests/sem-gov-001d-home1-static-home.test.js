@@ -120,7 +120,16 @@ test('footer retains company and legal information', () => {
   assert.match(html, /terms\.html/);
   assert.match(html, /privacy\.html/);
   assert.match(html, /language-switch\.html/);
-  assert.match(html, /info@skcs\.co\.za/);
+  assert.match(html, /href="mailto:info@skcsai\.co\.za">info@skcsai\.co\.za<\/a>/);
+  assert.match(html, /href="mailto:help@skcsai\.co\.za">Help<\/a>/);
+  assert.match(html, /href="mailto:support@skcsai\.co\.za">Support<\/a>/);
+  for (const file of ["public/index.html", "public/terms.html", "public/privacy.html", "TERMS_OF_SERVICE.md", "PRIVACY_POLICY.md"]) {
+    assert.doesNotMatch(read(file), /(?:info|help|support|privacy)@skcs\.co\.za/);
+  }
+  for (const file of ["public/terms.html", "public/privacy.html"]) {
+    assert.match(read(file), /href="mailto:privacy@skcsai\.co\.za"/);
+    assert.match(read(file), /href="mailto:support@skcsai\.co\.za"/);
+  }
   assert.match(html, /Informational analytics only/);
 });
 

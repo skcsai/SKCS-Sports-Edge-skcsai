@@ -88,7 +88,7 @@ Privacy Policy: Our Privacy Policy explains what personal information we collect
 
 Cookies and Analytics: We use cookies and similar technologies to remember your preferences and improve the Service. By using our site, you consent to our cookie practices as described in our Cookie Policy.
 
-Data Subject Rights: To exercise your rights regarding personal data, please contact us at privacy@skcs.co.za.
+Data Subject Rights: To exercise your rights regarding personal data, please contact us at privacy@skcsai.co.za.
 
 International Transfers: We may transfer personal data outside of South Africa to support our operations. When we do so, we take appropriate safeguards to protect your information.
 
@@ -126,9 +126,9 @@ These Terms are governed by the laws of South Africa, without regard to its conf
 We may update these Terms to reflect changes in our Service or legal requirements. When we do, we will post the updated Terms on our website and update the "Last updated" date at the top. Your continued use of the Service after changes take effect indicates your acceptance of the revised Terms.
 
 15. Contact Information
-General inquiries: info@skcs.co.za
-Support: support@skcs.co.za
-Privacy: privacy@skcs.co.za
+General inquiries: info@skcsai.co.za
+Support: support@skcsai.co.za
+Privacy: privacy@skcsai.co.za
 Postal:
 SKCS AI Sports Edge (Pty) Ltd
 20 Lotus Road, Northdale, Pietermaritzburg, KwaZulu-Natal, South Africa
