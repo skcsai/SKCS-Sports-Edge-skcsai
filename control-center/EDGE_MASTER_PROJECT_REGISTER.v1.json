@@ -1831,7 +1831,8 @@
         "Isolated home-page.css and home-page.js",
         "Legacy embedded Hub and chat removed from home",
         "HOME1 tests pass",
-        "All gates BLOCKED"
+        "All gates BLOCKED",
+        "30 Dec 2026 owner-authorized social profile links: add exactly one homepage footer paragraph with Facebook, Instagram, LinkedIn and YouTube verified business URLs, secure new-tab links, no TikTok, external script, paid API/AI call, or changed login/Hub/markets. Canonical source updated and regression added. Existing deployed logo preserved via exact live HTML overlay; canonical prior logo drift documented, not overwritten. HOME1 20/21: the single pre-existing static no-fetch test conflicts with already approved EOPS-C13 auth/me call in unchanged HEAD JavaScript; no assertion weakened. New focused footer/navigation tests 4/4 and UI2 27/27 passed. Native exact before/after build guard confirms unchanged Hub HTML/JS, route and homepage CSS. ACR df8h Succeeded immutable image sha256:32dab39417bcb63f264b65185e6ac3b586f566aaa7b94a5cf00f09e1765d8c4d; rollback sha256:5e2641cc47bd6dcffe91f89a79981be6d2c2930667a928070c6c947942e1abb7; live candidate HTML 0a7edfcff4f52d97cb730700940fd64607cfafefdf29471226c6c4e1551c69ee, proof 5482837fa65ce33e30156572df36f2f05ad995739cac74ec7eaaa8760b23b5f0, build log a1763b44a4d0ae26e4814fb5c95556c2f2585bba5d75890d9f84e2d22a073234. Existing status TESTED and all gates unchanged. Live rollout authorized by owner only for social links and still pending actual readback."
       ]
     },
     {
