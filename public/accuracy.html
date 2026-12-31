@@ -466,7 +466,7 @@
             <div class="nav-links">
                 <a href="index.html">&#8592; Back</a>
                 <a href="#weekly">Weekly View</a>
-                <a href="#loss-intel">Loss Intel</a>
+                <a href="#loss-intel">Result context</a>
             </div>
         </div>
     </nav>
@@ -474,15 +474,15 @@
     <section class="accuracy-hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <div class="hero-eyebrow">Accuracy Intelligence</div>
+            <div class="hero-eyebrow">Forecast Accuracy</div>
             <h1>SKCS Accuracy Center</h1>
-            <p id="heroCopy">Football is the first live code in this intelligence view. Core, Elite, Same Match, and ACCA performance are broken out separately, and the same model is ready to expand to the remaining sport codes as their result pipelines come online.</p>
+            <p id="heroCopy">Football is the current supported sport. This page compares previously published estimates with recorded results when verified records are available.</p>
         </div>
     </section>
 
     <section class="section">
         <h2>Window Controls</h2>
-        <p class="section-intro">Soccer is live first, but the controls are already shaped for the other sport codes. Use them to inspect each dated prediction pull instead of relying on one static view.</p>
+        <p class="section-intro">Use the filters to inspect available saved results. Historical records do not represent current subscription offers.</p>
         <div class="controls-card">
             <div class="control-group">
                 <label for="sportSelect">Sport Code</label>
@@ -519,20 +519,20 @@
     </section>
 
     <section class="section">
-        <h2>Tier Accuracy</h2>
-        <p class="section-intro">Core and Elite are shown separately at published product level. If one lane has no rows for the selected window, it still stays visible so future sports and future dates slot into the same reporting shape.</p>
+        <h2>Accuracy by historical classification</h2>
+        <p class="section-intro">Historical classifications reflect original published records; they are not current subscription plans.</p>
         <div class="tier-grid" id="tierGrid"></div>
     </section>
 
     <section class="section">
-        <h2>Bet Type Accuracy</h2>
-        <p class="section-intro">Same Match and ACCA are called out explicitly alongside the standard direct, secondary, and multi products, all graded as product slips rather than loose legs.</p>
+        <h2>Accuracy by market family</h2>
+        <p class="section-intro">Recorded results are grouped by published market family.</p>
         <div class="type-grid" id="typeGrid"></div>
     </section>
 
     <section class="section">
-        <h2>Tier x Product Matrix</h2>
-        <p class="section-intro">This matrix shows exactly where the edge is landing by tier and product family, which matters as we expand to the other 12 sport codes.</p>
+        <h2>Historical classification and market matrix</h2>
+        <p class="section-intro">This table compares saved results by historical classification and market family.</p>
         <div class="matrix-card table-container">
             <table>
                 <thead>
@@ -551,7 +551,7 @@
     </section>
 
     <section id="weekly" class="section">
-        <h2>Weekly Performance</h2>
+        <h2>Weekly forecast record</h2>
         <p class="section-intro">Weekly rollups stay available so one hot or cold day does not distort the bigger operating picture.</p>
         <div class="weekly-card table-container">
             <table id="weeklyTable">
@@ -571,15 +571,15 @@
     </section>
 
     <section id="loss-intel" class="section">
-        <h2>Why It Lost</h2>
-        <p class="section-intro">Each losing card shows the evidence stack we actually captured for that pick: tier, product, scoreline, and the incident chain behind the miss.</p>
+        <h2>What affected the result</h2>
+        <p class="section-intro">Each recorded incorrect estimate shows the saved contributing information where available. Missing factors are not inferred.</p>
         <div class="reasons-grid" id="reasonsGrid"></div>
         <p class="note" id="reasonNote">Reasons are evidence-backed from stored match events and context snapshots. Missing evidence stays explicitly unavailable instead of being guessed.</p>
     </section>
 
     <section class="section">
-        <h2>Accuracy by Sport</h2>
-        <p class="section-intro">The current endpoint is filtered per sport, but the display stays sport-aware so more codes can be added without changing the reporting surface.</p>
+        <h2>Saved historical results by sport</h2>
+        <p class="section-intro">Results show available saved historical records. Football is the supported sport in the current controlled test.</p>
         <div id="sportBars"></div>
     </section>
 
@@ -747,7 +747,7 @@
             }
             windowNoticeEl.textContent = noticeParts.join(' ');
 
-            document.getElementById('heroCopy').textContent = `${(data.window?.sport || sport).toUpperCase()} for ${data.window?.date || date} is live in the accuracy engine. Football is the first fully enriched code, with the same reporting model ready for the remaining 12 sport codes as their context pipelines are upgraded.`;
+            document.getElementById('heroCopy').textContent = `${(data.window?.sport || sport).toUpperCase()} for ${data.window?.date || date} shows available saved historical records. Football is the current supported sport.`;
 
             document.getElementById('statsGrid').innerHTML = `
                 <div class="stat-card">

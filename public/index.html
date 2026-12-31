@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SKCS AI Sports Edge</title>
-  <meta name="description" content="Football fixture lifecycle status in plain language. Governed review from admission to final decision. Informational only — not betting advice.">
+  <meta name="description" content="Evidence-based football analysis and historical statistics. Controlled testing; public access coming soon.">
   <link rel="icon" href="data:,">
   <link href="css/home-page.css" rel="stylesheet">
 </head>
@@ -20,8 +20,8 @@
       <nav class="home-nav" id="home-nav" aria-label="Primary">
         <a href="index.html" aria-current="page">Home</a>
         <a href="sports-match-hub.html">Sports Match Hub</a>
-        <a href="accuracy.html">Match Intelligence</a>
-        <a href="subscribe">Subscribe</a>
+        <a href="statistics-form.html">Statistics &amp; Form</a><a href="accuracy.html">Forecast Accuracy</a>
+        <a href="subscribe">Planned pricing</a>
         <a href="login.html">Login</a>
       </nav>
     </div>
@@ -41,16 +41,13 @@
       <div class="home-hero__overlay" aria-hidden="true"></div>
       <div class="home-shell home-hero__shell">
         <div class="home-hero__content">
-        <h1 id="home-hero-heading">Clearer sports intelligence. Governed from fixture to final review.</h1>
-        <p class="home-hero__lead">
-          SKCS follows football fixtures through a structured review lifecycle and presents status in plain language —
-          so you can see where each match sits before any subscriber insight is considered.
-        </p>
+        <h1 id="home-hero-heading">Football analysis built on match evidence.</h1>
+        <p class="home-hero__lead">SKCS combines saved football evidence, historical information and supported estimates as kickoff approaches. The service is currently in controlled testing; public access is coming soon.</p>
         <div class="home-hero__actions">
           <a class="btn btn--primary" href="sports-match-hub.html">Open Sports Match Hub</a>
           <a class="btn btn--outline" href="#how-it-works">See How It Works</a>
         </div>
-        <p class="home-hero__trust">All times SAST. Status may change. Informational only — not betting advice.</p>
+        <p class="home-hero__trust">Review dates and kickoff dates use UTC. Estimates are informational, not guarantees or betting instructions.</p>
         </div>
       </div>
     </section>
@@ -62,12 +59,12 @@
           <article class="home-card home-step">
             <span class="home-step__number" aria-hidden="true">1</span>
             <h3>Choose a day</h3>
-            <p>Select Today or any day in the rolling eight-day SAST window to see fixtures in that review period.</p>
+            <p>Select Today or any day in the eight-day UTC review window to see fixtures in that review period.</p>
           </article>
           <article class="home-card home-step">
             <span class="home-step__number" aria-hidden="true">2</span>
-            <h3>Read the lifecycle status</h3>
-            <p>Each fixture shows its governed state — listed, under review, on hold, or review complete — without technical jargon.</p>
+            <h3>See the review progress</h3>
+            <p>Each listed fixture shows the current review status: listed, being checked, waiting for information, or review complete.</p>
           </article>
           <article class="home-card home-step">
             <span class="home-step__number" aria-hidden="true">3</span>
@@ -81,91 +78,27 @@
     <section class="home-section home-section--panel" id="hub-preview" aria-labelledby="hub-preview-heading">
       <div class="home-shell">
         <h2 id="hub-preview-heading" class="home-section__title">Sports Match Hub preview</h2>
-        <p class="home-section__intro">Static preview only — open the Hub for the full governed experience.</p>
-
-        <div class="home-preview">
-          <div class="home-preview__days" aria-label="Eight-day window preview">
-            <span class="home-preview__day home-preview__day--active">Today</span>
-            <span class="home-preview__day">Day 2</span>
-            <span class="home-preview__day">Day 3</span>
-            <span class="home-preview__day">Day 4</span>
-            <span class="home-preview__day">Day 5</span>
-            <span class="home-preview__day">Day 6</span>
-            <span class="home-preview__day">Day 7</span>
-            <span class="home-preview__day">Day 8</span>
-          </div>
-
-          <div class="home-preview__counters" aria-label="Lifecycle summary counters">
-            <div class="home-preview__counter">
-              <span class="home-preview__counter-label">Admitted</span>
-              <span class="home-preview__counter-value">42</span>
-            </div>
-            <div class="home-preview__counter">
-              <span class="home-preview__counter-label">In review</span>
-              <span class="home-preview__counter-value">35</span>
-            </div>
-            <div class="home-preview__counter">
-              <span class="home-preview__counter-label">Review complete</span>
-              <span class="home-preview__counter-value">4</span>
-            </div>
-          </div>
-
-          <div class="home-preview__grid">
-            <div class="home-preview__fixtures">
-              <table class="home-preview__table">
-                <thead>
-                  <tr>
-                    <th scope="col">Fixture</th>
-                    <th scope="col">State</th>
-                    <th scope="col">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Fixture">Kaizer Chiefs vs Orlando Pirates</td>
-                    <td data-label="State"><span class="badge badge--listed">Listed</span></td>
-                    <td data-label="Status">Fixture admitted to the active review window.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Fixture">Mamelodi Sundowns vs SuperSport United</td>
-                    <td data-label="State"><span class="badge badge--review">Under Review</span></td>
-                    <td data-label="Status">Governed evidence checks are in progress.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Fixture">Liverpool vs Manchester City</td>
-                    <td data-label="State"><span class="badge badge--complete">Review Complete</span></td>
-                    <td data-label="Status">Required checks completed. Informational only — not guaranteed.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <aside class="home-preview__edgemind" aria-label="EdgeMind BOT static preview">
-              <h3 class="home-preview__edgemind-title">EdgeMind BOT</h3>
-              <p class="home-preview__edgemind-note">Static HOME1 preview — not live inference.</p>
-              <ul class="home-preview__edgemind-list">
-                <li>8 fixtures entered review today in this demonstration.</li>
-                <li>Lifecycle movement is shown in plain language only.</li>
-                <li>No predictions or probabilities are displayed here.</li>
-              </ul>
-            </aside>
-          </div>
-
-          <a class="btn btn--primary home-preview__cta" href="sports-match-hub.html">Open Sports Match Hub</a>
+        <p class="home-section__intro">The Match Hub is currently for authorised reviewers. It shows saved fixture information, review progress and supported estimates where available.</p>
+        <div class="home-steps">
+          <article class="home-card home-step"><h3>Match review</h3><p>See football fixtures and the information recorded as kickoff approaches.</p></article>
+          <article class="home-card home-step"><h3>Statistics &amp; Form</h3><p>Explore completed match records, recent team form and historical evidence.</p></article>
+          <article class="home-card home-step"><h3>Forecast Accuracy</h3><p>Review previously published estimates against recorded results when verified evidence is available.</p></article>
         </div>
+        <a class="btn btn--primary home-preview__cta" href="sports-match-hub.html">Open Sports Match Hub</a>
       </div>
     </section>
 
     <section class="home-section" id="lifecycle-stages" aria-labelledby="stages-heading">
       <div class="home-shell">
-        <h2 id="stages-heading" class="home-section__title">Decision engine summary</h2>
-        <p class="home-section__intro">Every fixture moves through the same six governed stages.</p>
+        <h2 id="stages-heading" class="home-section__title">How the match review works</h2>
+        <p class="home-section__intro">The review uses six stages; not every fixture will have enough verified evidence for an estimate.</p>
         <ol class="home-stages">
-          <li class="home-card home-stage"><span class="home-stage__seq">1</span><strong>Fixture Admitted</strong></li>
+          <li class="home-card home-stage"><span class="home-stage__seq">1</span><strong>Fixture listed</strong></li>
           <li class="home-card home-stage"><span class="home-stage__seq">2</span><strong>Evidence Review</strong></li>
           <li class="home-card home-stage"><span class="home-stage__seq">3</span><strong>Context Review</strong></li>
-          <li class="home-card home-stage"><span class="home-stage__seq">4</span><strong>Stability Review</strong></li>
-          <li class="home-card home-stage"><span class="home-stage__seq">5</span><strong>Publication Review</strong></li>
-          <li class="home-card home-stage"><span class="home-stage__seq">6</span><strong>Final Decision</strong></li>
+          <li class="home-card home-stage"><span class="home-stage__seq">4</span><strong>Check for changes</strong></li>
+          <li class="home-card home-stage"><span class="home-stage__seq">5</span><strong>Review findings</strong></li>
+          <li class="home-card home-stage"><span class="home-stage__seq">6</span><strong>Final assessment when supported</strong></li>
         </ol>
       </div>
     </section>
@@ -175,12 +108,12 @@
         <h2 id="trust-heading" class="home-section__title">Trust principles</h2>
         <div class="home-trust-grid">
           <article class="home-card home-trust">
-            <h3>Governed lifecycle</h3>
-            <p>One lifecycle language from the Hub through every public surface.</p>
+            <h3>Review progress</h3>
+            <p>Review status is shown consistently as more information becomes available.</p>
           </article>
           <article class="home-card home-trust">
-            <h3>SAST timing and freshness</h3>
-            <p>Fixture times and update stamps are shown in South Africa (SAST).</p>
+            <h3>UTC timing and freshness</h3>
+            <p>Review days and kickoff dates use UTC. Where shown, local kickoff time appears beside UTC.</p>
           </article>
           <article class="home-card home-trust">
             <h3>Status may change</h3>
@@ -188,7 +121,7 @@
           </article>
           <article class="home-card home-trust">
             <h3>Informational, not betting advice</h3>
-            <p>SKCS presents review status — not picks, guarantees, or wagering guidance.</p>
+            <p>We provide football information and supported estimates, not guaranteed results or betting instructions. No wagers are accepted.</p>
           </article>
         </div>
       </div>
@@ -196,12 +129,9 @@
 
     <section class="home-section" id="subscribe-cta" aria-labelledby="subscribe-heading">
       <div class="home-shell home-subscribe">
-        <h2 id="subscribe-heading" class="home-section__title">Public status and subscriber features</h2>
-        <p class="home-section__intro">
-          The Sports Match Hub shows public lifecycle status for every visitor. Subscriber features add deeper
-          match intelligence and tools — without changing the governed lifecycle language shown here.
-        </p>
-        <a class="btn btn--primary" href="subscribe">Subscribe</a>
+        <h2 id="subscribe-heading" class="home-section__title">Controlled testing and planned subscriptions</h2>
+        <p class="home-section__intro">The Sports Match Hub is in controlled testing. Public subscriptions and the planned free sample are not active. View the planned prices for launch information.</p>
+        <a class="btn btn--primary" href="subscribe">Planned pricing</a>
       </div>
     </section>
   </main>
