@@ -26,54 +26,14 @@
 </head>
 <body>
   <div class="card">
-    <h1 style="margin:0 0 8px;font-size:1.15rem;">Opening Subscription Portal…</h1>
-    <p style="margin:0;">Redirecting to registration.</p>
-    <noscript>
-      <p style="margin-top:12px;">
-        JavaScript is required. Continue via
-        <a href="/login.html?register=1&next=subscription.html">registration</a>.
-      </p>
-    </noscript>
+    <h1 style="margin:0 0 8px;font-size:1.15rem;">Opening planned prices…</h1>
+    <p style="margin:0;">You can review prices before registering.</p>
+    <p style="margin:12px 0 0;"><a href="/subscription.html">View planned pricing</a></p>
   </div>
 
-  <script src="/js/config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/js/supabase-init.js"></script>
   <script>
-    (async function routeSubscribe() {
-      const search = new URLSearchParams(window.location.search);
-
-      const loginParams = new URLSearchParams();
-      loginParams.set('register', '1');
-      loginParams.set('next', 'subscription.html');
-      if (search.get('locked')) loginParams.set('locked', search.get('locked'));
-      if (search.get('message')) loginParams.set('message', search.get('message'));
-      const loginUrl = `/login.html?${loginParams.toString()}`;
-
-      // Wait for supabase-init.js
-      let checkCount = 0;
-      while (!window.supabaseClient && checkCount < 50) {
-        await new Promise(r => setTimeout(r, 100));
-        checkCount++;
-      }
-
-      if (!window.supabaseClient) {
-        window.location.replace(loginUrl);
-        return;
-      }
-
-      try {
-        const { data } = await window.supabaseClient.auth.getSession();
-        if (data && data.session && data.session.user) {
-          const query = window.location.search || '';
-          window.location.replace(`/subscription.html${query}`);
-          return;
-        }
-      } catch (_err) {
-        // Fall through to registration redirect.
-      }
-
-      window.location.replace(loginUrl);
+    (function routeSubscribe() {
+      window.location.replace("/subscription.html" + window.location.search);
     })();
   </script>
 </body>

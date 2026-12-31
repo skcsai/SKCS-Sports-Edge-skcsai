@@ -3,524 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKCS AI Sports Edge Plans</title>
+<title>Launch Pricing | SKCS AI Sports Edge</title>
 <link rel="icon" href="data:,">
 
 <style>
-body { font-family: Arial, sans-serif; background:#0f172a; color:white; margin:0; padding:0; }
-.container { max-width:1200px; margin:auto; padding:20px; }
-.status-banner {
-  margin: 0 auto 20px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: rgba(59,130,246,0.14);
-  border: 1px solid rgba(96,165,250,0.45);
-  color: #dbeafe;
-  line-height: 1.5;
-  text-align: center;
-}
-.status-banner strong {
-  color: #ffffff;
-}
-
-h1 { text-align:center; color:#fff; margin-bottom:30px; font-weight: bold; }
-
-.global-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.global-header .back-btn {
-  position: absolute;
-  left: 0;
-  width: auto;
-  padding: 8px 16px;
-  background: #64748b;
-  margin-top: 0;
-}
-
-.tabs {
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  margin-bottom:30px;
-}
-
-.tab {
-  padding:12px 24px;
-  cursor:pointer;
-  border-radius:6px;
-  background:#1e293b;
-  border: none;
-  color: #ffffff;
-  transition: all 0.3s ease;
-  font-weight: bold;
-}
-
-.tab.active-core { background:#22c55e; box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
-.tab.active-elite { background:#3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
-
-.grid {
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap:20px;
-}
-
-.card {
-  background:#1e293b;
-  padding:20px;
-  border-radius:10px;
-  border: 1px solid rgba(255,255,255,0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  display: flex;
-  flex-direction: column;
-}
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-}
-
-.card h3 { margin-top:0; font-size:1.4rem; color:#fff; }
-.card .price { font-size:2.2rem; font-weight:bold; color:#fff; margin:10px 0; }
-
-.skcs-list {
-  list-style:none;
-  padding:0;
-  margin:0 0 20px;
-  flex-grow: 1;
-}
-.skcs-list li {
-  padding:10px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-.skcs-list li:last-child { border-bottom: none; }
-.skcs-list li strong { color: #94a3b8; display: block; margin-bottom: 4px; }
-
-button {
-  width:100%;
-  padding:12px;
-  margin-top:auto;
-  border:none;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight: bold;
-  font-size: 1rem;
-  transition: opacity 0.3s;
-}
-button:hover { opacity: 0.9; }
-
-.core-btn { background:#22c55e; color: white; }
-.elite-btn { background:#3b82f6; color: white; }
-
-.skcs-chatbot {
-  margin-bottom: 15px;
-  font-size: 0.9rem;
-  font-weight: bold;
-  color: #94a3b8;
-  text-align: center;
-  padding: 8px;
-  background: rgba(255,255,255,0.05);
-  border-radius: 4px;
-}
-
-/* CATEGORY COLORS */ 
-.skcs-direct { color: #60a5fa; font-weight: bold; } 
-.skcs-secondary { color: #fbbf24; font-weight: bold; } 
-.skcs-multi { color: #c084fc; font-weight: bold; } 
-.skcs-same { color: #34d399; font-weight: bold; } 
-.skcs-acca { color: #f87171; font-weight: bold; } 
-
-/* TOOLTIP */ 
-.skcs-tooltip { 
-  position: relative; 
-  cursor: help; 
-} 
-
-.skcs-tooltip:hover::after { 
-  content: attr(data-tip); 
-  position: absolute; 
-  bottom: 120%; 
-  left: 50%; 
-  transform: translateX(-50%); 
-  background: #020617; 
-  color: #fff; 
-  padding: 8px 10px; 
-  font-size: 12px; 
-  border-radius: 6px; 
-  white-space: nowrap; 
-  border: 1px solid rgba(255,255,255,0.2); 
-  z-index: 10; 
-  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-} 
-
-/* TODAY FOCUS BAR */ 
-.skcs-focus-bar { 
-  max-width: 1200px; 
-  margin: 0 auto 25px auto; 
-  padding: 12px; 
-  text-align: center; 
-  background: linear-gradient(90deg, #1e3a8a, #020617); 
-  border: 1px solid rgba(96,165,250,0.4); 
-  border-radius: 8px; 
-  font-weight: bold; 
-  color: #e0f2fe; 
-  box-shadow: 0 0 10px rgba(96,165,250,0.3); 
-} 
-
-.terms-alert {
-  margin: 0 auto 22px;
-  padding: 16px 18px;
-  border-radius: 12px;
-  border: 1px solid rgba(250, 204, 21, 0.6);
-  background: linear-gradient(135deg, rgba(146, 64, 14, 0.34), rgba(120, 53, 15, 0.22));
-  color: #fef3c7;
-  box-shadow: 0 10px 28px rgba(146, 64, 14, 0.25);
-  text-align: center;
-}
-
-.terms-alert h3 {
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-  color: #fde68a;
-}
-
-.terms-alert p {
-  margin: 0 0 10px;
-  line-height: 1.5;
-  font-size: 0.94rem;
-}
-
-.terms-alert p:last-child {
-  margin-bottom: 0;
-}
-
-.terms-alert strong {
-  color: #fef9c3;
-}
-
-.payment-data-panel {
-  margin: 0 auto 24px;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.45);
-  background: rgba(15, 23, 42, 0.88);
-}
-
-.payment-data-panel h3 {
-  margin: 0 0 8px;
-  color: #e2e8f0;
-}
-
-.payment-data-panel p {
-  margin: 0 0 14px;
-  color: #cbd5e1;
-  font-size: 0.92rem;
-}
-
-.payment-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-}
-
-.payment-option-btn {
-  margin-top: 0;
-  width: 100%;
-  background: #334155;
-  color: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.55);
-}
-
+:root{color-scheme:dark;--bg:#0f172a;--panel:#162438;--panel-deep:#101e30;--text:#f1f5f9;--muted:#b8c8d7;--teal:#5eead4;--gold:#f6cd73;--border:#354a60;--focus:#f6cd73}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#1a3340 0%,var(--bg) 48%);color:var(--text);font-family:Arial,sans-serif;line-height:1.55}
+.container{max-width:1160px;margin:auto;padding:clamp(16px,3vw,36px)}
+.global-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:21px;border-bottom:1px solid var(--border)}
+.brand-logo{display:block;width:44px;height:44px;object-fit:contain;border-radius:8px;background:#0b1725;border:1px solid var(--border)}
+.header-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;margin:0;color:var(--text);font-size:1.03rem;font-weight:700;letter-spacing:.025em}
+.back-btn,.nav-link,.primary-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:9px;font-size:.94rem;font-weight:700;text-decoration:none;border:1px solid var(--border);color:var(--text);background:#21354a;cursor:pointer}
+.nav-link{background:transparent}
+.primary-link{background:var(--teal);color:#092a28;border-color:transparent}
+.back-btn:hover,.nav-link:hover{background:#2f465c}
+.primary-link:hover{background:#92f4e6}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.hero{margin:36px auto 28px;text-align:center;max-width:810px}
+.kicker{margin:0 0 8px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:.77rem;color:var(--teal)}
+h1{margin:0 0 14px;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.16;letter-spacing:-.025em}
+.hero-copy{margin:0 auto 18px;color:var(--muted);font-size:clamp(.98rem,2vw,1.15rem);max-width:720px}
+.launch-status{display:inline-flex;align-items:center;gap:8px;border:1px solid #79613a;background:#30291d;color:#ffe4a3;border-radius:99px;padding:8px 15px;font-size:.9rem;font-weight:700}
+.launch-status::before{content:"";width:9px;height:9px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.status-banner{padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin:0 0 16px;color:#dbe7f4;background:var(--panel-deep);overflow-wrap:anywhere}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan-card{border:1px solid var(--border);background:var(--panel);border-radius:17px;padding:clamp(19px,2.5vw,27px);display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(0,0,0,.18);min-width:0}
+.plan-card.featured{border:2px solid #b9944c;background:linear-gradient(155deg,#263545,var(--panel) 60%);padding:calc(clamp(19px,2.5vw,27px) - 1px)}
+.plan-label{color:var(--teal);font-size:.78rem;font-weight:bold;text-transform:uppercase;letter-spacing:.075em;margin:0 0 9px}
+.featured .plan-label{color:var(--gold)}
+.plan-title{margin:0 0 2px;font-size:1.45rem;font-weight:750;line-height:1.22}
+.price{margin:18px 0 4px;font-weight:800;font-size:clamp(2.35rem,4.2vw,3rem);letter-spacing:-.04em;line-height:1.12}
+.price .period{font-size:.91rem;color:var(--muted);letter-spacing:0;font-weight:400;white-space:nowrap}
+.intro{color:var(--text);font-weight:700;margin:0 0 15px;min-height:3.1em}
+.renewal{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.renewal strong{color:var(--gold);font-size:1.04rem}
+.plan-copy{margin:0 0 18px;color:var(--muted);font-size:.94rem;flex-grow:1}
+.plan-state{margin-top:auto;padding:10px 12px;border-radius:9px;border:1px solid var(--border);color:var(--gold);font-weight:700;font-size:.88rem;text-align:center;background:#132235}
+.section{margin-top:26px;padding:22px clamp(18px,3vw,28px);border:1px solid var(--border);background:var(--panel-deep);border-radius:14px}
+.section h2{margin:0 0 8px;font-size:1.2rem;color:var(--text)}
+.section p{margin:0 0 10px;color:var(--muted)}
+.section p:last-child{margin-bottom:0}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:13px 0 0;padding:0;list-style:none}
+.benefits li{position:relative;padding-left:23px;color:var(--muted);font-size:.95rem}
+.benefits li::before{content:"✓";color:var(--teal);position:absolute;left:0;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.cta-copy{flex:1 1 280px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.faq details{border-top:1px solid var(--border);padding:13px 0;color:var(--muted)}
+.faq details:last-child{padding-bottom:0}
+.faq summary{font-weight:700;color:var(--text);cursor:pointer;min-height:32px}
+.faq details p{margin:8px 0 0}
+.legal-notice{font-size:.9rem;color:var(--muted);margin:22px auto 2px;max-width:980px;text-align:center}
+.legal-notice a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr);max-width:640px;margin:auto}.intro{min-height:0}.plan-card{padding:22px}.plan-card.featured{padding:21px}.benefits{grid-template-columns:1fr}.hero{margin-top:27px}}
+@media(max-width:430px){.container{padding:14px}.global-header{align-items:flex-start;gap:12px}.header-nav{gap:8px}.back-btn,.nav-link{padding:9px 12px}.cta-actions{width:100%}.cta-actions a{flex:1 1 100%}.price .period{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 
 <body>
-
-<div class="container">
-
-<div class="global-header">
-  <button class="back-btn" onclick="goBack()">← Back</button>
-  <h1 style="margin: 0; flex-grow: 1;">Choose Your SKCS AI Sports Edge Plan</h1>
-</div>
-
-<div class="tabs">
-  <button id="tabCore" type="button" class="tab active-core" aria-pressed="true">🟢 SKCS Core</button>
-  <button id="tabElite" type="button" class="tab" aria-pressed="false">🔵 SKCS Elite</button>
-</div>
-
-<div id="billingBanner" class="status-banner">
-  <strong>Plan access mode:</strong> Checking current billing status...
-</div>
-
-<div id="publicLockNotice" class="status-banner" style="display:none;">
-  <strong>Platform opening soon. Registration available.</strong>
-</div>
-
-<div class="skcs-focus-bar"> 
-  🔥 TODAY'S FOCUS: Full Global Coverage — Maximum volume across all sports 
-</div> 
-
-<div class="status-banner">
-  <strong>Accumulators live:</strong> 12-Leg Mega ACCAs now live under the new Accumulators tab. The Daily Allocation Matrix stays numerically unchanged; elite plans now add dedicated Mega ACCA entitlements.
-</div>
-
-<div class="terms-alert">
-  <h3>Important Terms & Conditions</h3>
-  <p><strong>Pro-Rata Access:</strong> Join after 11:59 AM SAST and receive 50% of today's Direct 1x2 matches absolutely FREE. Your official subscription cycle will not begin until 00:00 midnight, ensuring you get your full paid subscription run.</p>
-  <p><strong>No Refund Policy:</strong> All sales are final. Once a subscription has been paid for and activated, no refund requests will be accepted or processed.</p>
-</div>
-
-<div id="paymentdataPanel" class="payment-data-panel">
-  <h3>Payment Options (Visual data)</h3>
-  <p>Select a method to preview checkout options. Payments are not processed yet.</p>
-  <div class="payment-grid">
-    <button type="button" class="payment-option-btn" onclick="showPaymentComingSoon('PayPal')">PayPal [Coming Soon]</button>
-    <button type="button" class="payment-option-btn" onclick="showPaymentComingSoon('Visa')">Visa [Coming Soon]</button>
-    <button type="button" class="payment-option-btn" onclick="showPaymentComingSoon('Mastercard')">Mastercard [Coming Soon]</button>
-    <button type="button" class="payment-option-btn" onclick="showPaymentComingSoon('Voucher')">Voucher [Coming Soon]</button>
-    <button type="button" class="payment-option-btn" onclick="showPaymentComingSoon('Crypto')">Crypto [Coming Soon]</button>
-  </div>
-</div>
-
-<div class="status-banner">
-  <strong>Live Validation Dashboard:</strong> <a href="vip-stress-dashboard.html" style="color:#bfdbfe;">Open the Saturday VIP stress-test payload viewer</a> to inspect how all lower tiers are derived from 30-Day Deep VIP.
-</div>
-
-<!-- comment -->
-<div id="corePlans" class="grid">
-
-  <!-- comment -->
-  <div class="card">
-    <h3>4-Day Sprint</h3>
-    <div class="price">£3.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon (Soccer Focus):</strong>
-        <span class="skcs-direct skcs-tooltip" data-tip="1X2 match outcomes">⚽ 6 Direct</span> | 
-        <span class="skcs-secondary skcs-tooltip" data-tip="Over/Under, BTTS, etc">📊 4 Secondary</span> | 
-        <span class="skcs-multi skcs-tooltip" data-tip="Combined outcome selections">🔀 2 Multi</span> | 
-        <span class="skcs-same skcs-tooltip" data-tip="Same match structured bets">🎯 2 Same Match</span> | 
-        <span class="skcs-acca skcs-tooltip" data-tip="6-match accumulator">🔥 1 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Tue (Soccer Focus):</strong>
-        <span class="skcs-direct">⚽ 6 Direct</span> | <span class="skcs-secondary">📊 4 Secondary</span> | <span class="skcs-multi">🔀 2 Multi</span> | <span class="skcs-same">🎯 2 Same Match</span> | <span class="skcs-acca">🔥 1 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed (Soccer + 5 Sports):</strong>
-        <span class="skcs-direct">⚽ 8 Direct</span> | <span class="skcs-secondary">📊 5 Secondary</span> | <span class="skcs-multi">🔀 3 Multi</span> | <span class="skcs-same">🎯 2 Same Match</span> | <span class="skcs-acca">🔥 1 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Thu (Soccer + 5 Sports):</strong>
-        <span class="skcs-direct">⚽ 8 Direct</span> | <span class="skcs-secondary">📊 5 Secondary</span> | <span class="skcs-multi">🔀 3 Multi</span> | <span class="skcs-same">🎯 2 Same Match</span> | <span class="skcs-acca">🔥 1 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Multi-Sport Mix):</strong>
-        <span class="skcs-direct">⚽ 10 Direct</span> | <span class="skcs-secondary">📊 6 Secondary</span> | <span class="skcs-multi">🔀 3 Multi</span> | <span class="skcs-same">🎯 3 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Full Global Coverage):</strong>
-        <span class="skcs-direct">⚽ 15 Direct</span> | <span class="skcs-secondary">📊 8 Secondary</span> | <span class="skcs-multi">🔀 5 Multi</span> | <span class="skcs-same">🎯 5 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Balanced Coverage):</strong>
-        <span class="skcs-direct">⚽ 12 Direct</span> | <span class="skcs-secondary">📊 7 Secondary</span> | <span class="skcs-multi">🔀 4 Multi</span> | <span class="skcs-same">🎯 4 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 1 x 12-Leg Mega ACCA | 75% leg floor | Cricket legs must finish before expiry</li>
+<main class="container" id="pricing">
+  <header class="global-header">
+    <p class="brand"><img class="brand-logo" src="images/skcs-logo.jpg" alt="" width="44" height="44">SKCS AI Sports Edge</p>
+    <nav class="header-nav" aria-label="Page navigation">
+      <button class="back-btn" id="backButton" type="button">← Back</button>
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
+  </header>
+  <section class="hero" aria-labelledby="pricing-title">
+    <p class="kicker">Football intelligence · Launch pricing</p>
+    <h1 id="pricing-title">Find the plan that suits you.</h1>
+    <p class="hero-copy">Start with our planned three-day free access, then choose the subscription period that works for you. All prices are in British pounds (GBP).</p>
+    <div class="launch-status" id="launchNotice" role="status">Coming soon · Registration available · Payments not accepted</div>
+  </section>
+  <div id="billingBanner" class="status-banner" hidden aria-hidden="true"></div>
+  <div id="publicLockNotice" class="status-banner" style="display:none;" role="status"></div>
+  <section class="plan-grid" aria-label="Planned subscription prices">
+    <article class="plan-card" aria-labelledby="free-title">
+      <p class="plan-label">Explore first</p>
+      <h2 class="plan-title" id="free-title">Free access</h2>
+      <p class="price">£0 <span class="period">/ 3 days</span></p>
+      <p class="intro">Three days of free access at launch.</p>
+      <p class="renewal"><strong>No automatic paid conversion.</strong><br>Free access ends after three days unless you actively choose a paid subscription.</p>
+      <p class="plan-copy">Explore the planned football analytics service before deciding if a paid plan is right for you. Availability and trial activation will be confirmed at launch.</p>
+      <div class="plan-state">Coming soon</div>
+    </article>
+    <article class="plan-card" aria-labelledby="week-title">
+      <p class="plan-label">Flexible access</p>
+      <h2 class="plan-title" id="week-title">Weekly</h2>
+      <p class="price">£4.99 <span class="period">/ 7 days</span></p>
+      <p class="intro">Introductory rate for the first four paid weeks.</p>
+      <p class="renewal">After the first four paid weeks:<br><strong>£6.99 per 7 days</strong> at the standard rate.</p>
+      <p class="plan-copy">Choose seven days of access at a time. The introductory period begins with your first paid week, not during the free access period.</p>
+      <div class="plan-state">Coming soon</div>
+    </article>
+    <article class="plan-card featured" aria-labelledby="month-title">
+      <p class="plan-label">Best value for ongoing access</p>
+      <h2 class="plan-title" id="month-title">Monthly</h2>
+      <p class="price">£14.99 <span class="period">/ month</span></p>
+      <p class="intro">Introductory rate for the first three paid months.</p>
+      <p class="renewal">After the first three paid months:<br><strong>£21.99 per month</strong> at the standard rate.</p>
+      <p class="plan-copy">Choose monthly access for ongoing football analysis. The introductory period begins with your first paid month, not during the free access period.</p>
+      <div class="plan-state">Coming soon</div>
+    </article>
+  </section>
+  <section class="section" aria-labelledby="access-title">
+    <h2 id="access-title">What we are preparing for launch</h2>
+    <p>Our football analytics service is designed to help you understand match evidence and informed estimates. Information will depend on the available data.</p>
+    <ul class="benefits">
+      <li>Football fixtures and pre-match analysis</li>
+      <li>Team form and historical match evidence</li>
+      <li>Reviewed outcome estimates where supported</li>
+      <li>Clear explanations of evidence and limitations</li>
     </ul>
-    <div class="skcs-chatbot">Chatbot Access: 2 Requests / Day</div>
-    <button class="core-btn" onclick="selectPlan('core_4day_sprint')">Select Plan</button>
-  </div>
-
-  <!-- comment -->
-  <div class="card" style="border: 2px solid #22c55e;">
-    <h3>9-Day Run ⭐</h3>
-    <div class="price">£7.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (Enhanced Focus):</strong>
-        <span class="skcs-direct">⚽ 8 Direct</span> | <span class="skcs-secondary">📊 5 Secondary</span> | <span class="skcs-multi">🔀 3 Multi</span> | <span class="skcs-same">🎯 3 Same Match</span> | <span class="skcs-acca">🔥 1 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Deep Coverage):</strong>
-        <span class="skcs-direct">⚽ 10 Direct</span> | <span class="skcs-secondary">📊 6 Secondary</span> | <span class="skcs-multi">🔀 4 Multi</span> | <span class="skcs-same">🎯 3 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Pro Mix):</strong>
-        <span class="skcs-direct">⚽ 12 Direct</span> | <span class="skcs-secondary">📊 8 Secondary</span> | <span class="skcs-multi">🔀 4 Multi</span> | <span class="skcs-same">🎯 4 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Max Volume):</strong>
-        <span class="skcs-direct">⚽ 18 Direct</span> | <span class="skcs-secondary">📊 10 Secondary</span> | <span class="skcs-multi">🔀 6 Multi</span> | <span class="skcs-same">🎯 6 Same Match</span> | <span class="skcs-acca">🔥 4 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Elite Balanced):</strong>
-        <span class="skcs-direct">⚽ 14 Direct</span> | <span class="skcs-secondary">📊 9 Secondary</span> | <span class="skcs-multi">🔀 5 Multi</span> | <span class="skcs-same">🎯 5 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 3 x 12-Leg Mega ACCAs | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 5 Requests / Day</div>
-    <button class="core-btn" onclick="selectPlan('core_9day_run')">Select Plan</button>
-  </div>
-
-  <!-- comment -->
-  <div class="card">
-    <h3>14-Day Pro</h3>
-    <div class="price">£11.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (Pro Volume):</strong>
-        <span class="skcs-direct">⚽ 9 Direct</span> | <span class="skcs-secondary">📊 6 Secondary</span> | <span class="skcs-multi">🔀 4 Multi</span> | <span class="skcs-same">🎯 4 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Midweek Max):</strong>
-        <span class="skcs-direct">⚽ 12 Direct</span> | <span class="skcs-secondary">📊 8 Secondary</span> | <span class="skcs-multi">🔀 5 Multi</span> | <span class="skcs-same">🎯 4 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Expert Selection):</strong>
-        <span class="skcs-direct">⚽ 15 Direct</span> | <span class="skcs-secondary">📊 10 Secondary</span> | <span class="skcs-multi">🔀 5 Multi</span> | <span class="skcs-same">🎯 5 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Global Coverage):</strong>
-        <span class="skcs-direct">⚽ 22 Direct</span> | <span class="skcs-secondary">📊 12 Secondary</span> | <span class="skcs-multi">🔀 8 Multi</span> | <span class="skcs-same">🎯 8 Same Match</span> | <span class="skcs-acca">🔥 5 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Pro Finish):</strong>
-        <span class="skcs-direct">⚽ 18 Direct</span> | <span class="skcs-secondary">📊 11 Secondary</span> | <span class="skcs-multi">🔀 6 Multi</span> | <span class="skcs-same">🎯 6 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 6 x 12-Leg Mega ACCAs | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 10 Requests / Day</div>
-    <button class="core-btn" onclick="selectPlan('core_14day_pro')">Select Plan</button>
-  </div>
-
-  <!-- comment -->
-  <div class="card">
-    <h3>30-Day Limitless</h3>
-    <div class="price">£34.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (Max Core):</strong>
-        <span class="skcs-direct">⚽ 10 Direct</span> | <span class="skcs-secondary">📊 8 Secondary</span> | <span class="skcs-multi">🔀 5 Multi</span> | <span class="skcs-same">🎯 5 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Midweek Elite):</strong>
-        <span class="skcs-direct">⚽ 15 Direct</span> | <span class="skcs-secondary">📊 10 Secondary</span> | <span class="skcs-multi">🔀 7 Multi</span> | <span class="skcs-same">🎯 6 Same Match</span> | <span class="skcs-acca">🔥 4 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Limitless Mix):</strong>
-        <span class="skcs-direct">⚽ 20 Direct</span> | <span class="skcs-secondary">📊 12 Secondary</span> | <span class="skcs-multi">🔀 8 Multi</span> | <span class="skcs-same">🎯 8 Same Match</span> | <span class="skcs-acca">🔥 5 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Absolute Max):</strong>
-        <span class="skcs-direct">⚽ 30 Direct</span> | <span class="skcs-secondary">📊 15 Secondary</span> | <span class="skcs-multi">🔀 10 Multi</span> | <span class="skcs-same">🎯 10 Same Match</span> | <span class="skcs-acca">🔥 8 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Full Coverage):</strong>
-        <span class="skcs-direct">⚽ 25 Direct</span> | <span class="skcs-secondary">📊 14 Secondary</span> | <span class="skcs-multi">🔀 9 Multi</span> | <span class="skcs-same">🎯 9 Same Match</span> | <span class="skcs-acca">🔥 6 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 12 x 12-Leg Mega ACCAs per week | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 20 Requests / Day</div>
-    <button class="core-btn" onclick="selectPlan('core_30day_limitless')">Select Plan</button>
-  </div>
-
-</div>
-
-<!-- comment -->
-<div id="elitePlans" class="grid" style="display:none;">
-
-  <!-- comment -->
-  <div class="card">
-    <h3>4-Day Deep Dive</h3>
-    <div class="price">£7.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (Deep Analysis):</strong>
-        <span class="skcs-direct">⚽ 8 Direct</span> | <span class="skcs-secondary">📊 5 Secondary</span> | <span class="skcs-multi">🔀 3 Multi</span> | <span class="skcs-same">🎯 3 Same Match</span> | <span class="skcs-acca">🔥 1 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Elite Focus):</strong>
-        <span class="skcs-direct">⚽ 10 Direct</span> | <span class="skcs-secondary">📊 7 Secondary</span> | <span class="skcs-multi">🔀 4 Multi</span> | <span class="skcs-same">🎯 3 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Deep Strike):</strong>
-        <span class="skcs-direct">⚽ 14 Direct</span> | <span class="skcs-secondary">📊 8 Secondary</span> | <span class="skcs-multi">🔀 5 Multi</span> | <span class="skcs-same">🎯 5 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Max Confidence):</strong>
-        <span class="skcs-direct">⚽ 20 Direct</span> | <span class="skcs-secondary">📊 12 Secondary</span> | <span class="skcs-multi">🔀 8 Multi</span> | <span class="skcs-same">🎯 8 Same Match</span> | <span class="skcs-acca">🔥 5 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Deep Balance):</strong>
-        <span class="skcs-direct">⚽ 16 Direct</span> | <span class="skcs-secondary">📊 10 Secondary</span> | <span class="skcs-multi">🔀 6 Multi</span> | <span class="skcs-same">🎯 6 Same Match</span> | <span class="skcs-acca">🔥 4 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 1 x 12-Leg Mega ACCA | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 10 Requests / Day</div>
-    <button class="elite-btn" onclick="selectPlan('elite_4day_deep_dive')">Select Plan</button>
-  </div>
-
-  <!-- comment -->
-  <div class="card" style="border: 2px solid #3b82f6;">
-    <h3>9-Day Deep Strike ⭐</h3>
-    <div class="price">£11.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (Strike Volume):</strong>
-        <span class="skcs-direct">⚽ 10 Direct</span> | <span class="skcs-secondary">📊 7 Secondary</span> | <span class="skcs-multi">🔀 4 Multi</span> | <span class="skcs-same">🎯 4 Same Match</span> | <span class="skcs-acca">🔥 2 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Deep Intelligence):</strong>
-        <span class="skcs-direct">⚽ 14 Direct</span> | <span class="skcs-secondary">📊 9 Secondary</span> | <span class="skcs-multi">🔀 6 Multi</span> | <span class="skcs-same">🎯 5 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Expert Strike):</strong>
-        <span class="skcs-direct">⚽ 18 Direct</span> | <span class="skcs-secondary">📊 11 Secondary</span> | <span class="skcs-multi">🔀 7 Multi</span> | <span class="skcs-same">🎯 7 Same Match</span> | <span class="skcs-acca">🔥 4 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Strike Max):</strong>
-        <span class="skcs-direct">⚽ 28 Direct</span> | <span class="skcs-secondary">📊 15 Secondary</span> | <span class="skcs-multi">🔀 10 Multi</span> | <span class="skcs-same">🎯 10 Same Match</span> | <span class="skcs-acca">🔥 7 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Elite Finish):</strong>
-        <span class="skcs-direct">⚽ 22 Direct</span> | <span class="skcs-secondary">📊 13 Secondary</span> | <span class="skcs-multi">🔀 8 Multi</span> | <span class="skcs-same">🎯 8 Same Match</span> | <span class="skcs-acca">🔥 5 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 3 x 12-Leg Mega ACCAs | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 25 Requests / Day</div>
-    <button class="elite-btn" onclick="selectPlan('elite_9day_deep_strike')">Select Plan</button>
-  </div>
-
-  <!-- comment -->
-  <div class="card">
-    <h3>14-Day Deep Pro</h3>
-    <div class="price">£15.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (Pro Intelligence):</strong>
-        <span class="skcs-direct">⚽ 12 Direct</span> | <span class="skcs-secondary">📊 9 Secondary</span> | <span class="skcs-multi">🔀 6 Multi</span> | <span class="skcs-same">🎯 6 Same Match</span> | <span class="skcs-acca">🔥 3 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Deep Coverage):</strong>
-        <span class="skcs-direct">⚽ 18 Direct</span> | <span class="skcs-secondary">📊 12 Secondary</span> | <span class="skcs-multi">🔀 8 Multi</span> | <span class="skcs-same">🎯 7 Same Match</span> | <span class="skcs-acca">🔥 4 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Elite Pro):</strong>
-        <span class="skcs-direct">⚽ 22 Direct</span> | <span class="skcs-secondary">📊 15 Secondary</span> | <span class="skcs-multi">🔀 10 Multi</span> | <span class="skcs-same">🎯 10 Same Match</span> | <span class="skcs-acca">🔥 6 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (Deep Pro Max):</strong>
-        <span class="skcs-direct">⚽ 35 Direct</span> | <span class="skcs-secondary">📊 20 Secondary</span> | <span class="skcs-multi">🔀 14 Multi</span> | <span class="skcs-same">🎯 14 Same Match</span> | <span class="skcs-acca">🔥 10 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (Ultimate Finish):</strong>
-        <span class="skcs-direct">⚽ 28 Direct</span> | <span class="skcs-secondary">📊 18 Secondary</span> | <span class="skcs-multi">🔀 12 Multi</span> | <span class="skcs-same">🎯 12 Same Match</span> | <span class="skcs-acca">🔥 8 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 6 x 12-Leg Mega ACCAs | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 50 Requests / Day</div>
-    <button class="elite-btn" onclick="selectPlan('elite_14day_deep_pro')">Select Plan</button>
-  </div>
-
-  <!-- comment -->
-  <div class="card">
-    <h3>30-Day Deep VIP</h3>
-    <div class="price">£59.99</div>
-    <ul class="skcs-list">
-      <li><strong>Mon-Tue (VIP Status):</strong>
-        <span class="skcs-direct">⚽ 15 Direct</span> | <span class="skcs-secondary">📊 12 Secondary</span> | <span class="skcs-multi">🔀 8 Multi</span> | <span class="skcs-same">🎯 8 Same Match</span> | <span class="skcs-acca">🔥 5 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Wed-Thu (Deep VIP):</strong>
-        <span class="skcs-direct">⚽ 22 Direct</span> | <span class="skcs-secondary">📊 15 Secondary</span> | <span class="skcs-multi">🔀 10 Multi</span> | <span class="skcs-same">🎯 10 Same Match</span> | <span class="skcs-acca">🔥 7 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Fri (Ultimate VIP):</strong>
-        <span class="skcs-direct">⚽ 30 Direct</span> | <span class="skcs-secondary">📊 18 Secondary</span> | <span class="skcs-multi">🔀 12 Multi</span> | <span class="skcs-same">🎯 12 Same Match</span> | <span class="skcs-acca">🔥 10 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sat (VIP Absolute Max):</strong>
-        <span class="skcs-direct">⚽ 45 Direct</span> | <span class="skcs-secondary">📊 25 Secondary</span> | <span class="skcs-multi">🔀 18 Multi</span> | <span class="skcs-same">🎯 18 Same Match</span> | <span class="skcs-acca">🔥 15 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Sun (VIP Full Coverage):</strong>
-        <span class="skcs-direct">⚽ 35 Direct</span> | <span class="skcs-secondary">📊 22 Secondary</span> | <span class="skcs-multi">🔀 15 Multi</span> | <span class="skcs-same">🎯 15 Same Match</span> | <span class="skcs-acca">🔥 12 x 6-Match ACCA</span>
-      </li>
-      <li><strong>Mega ACCA Allocation:</strong> 🌐 12 x 12-Leg Mega ACCAs per week | 75% leg floor | Cricket legs must finish before expiry</li>
-    </ul>
-    <div class="skcs-chatbot">Chatbot Access: 150 Requests / Day</div>
-    <button class="elite-btn" onclick="selectPlan('elite_30day_deep_vip')">Select Plan</button>
-  </div>
-
-</div>
-
-</div>
+  </section>
+  <section class="section cta" aria-labelledby="registration-title">
+    <div class="cta-copy">
+      <h2 id="registration-title">Get ready for launch</h2>
+      <p>You can register now. Registration does not activate the planned three-day launch trial, select a paid plan, or take payment. Existing account access is unchanged.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="primary-link" id="registerLink" href="/login.html?register=1&amp;next=subscription.html">Register</a>
+      <a class="nav-link" id="loginLink" href="/login.html?next=subscription.html">Log in</a>
+    </div>
+  </section>
+  <section class="section faq" id="pricing-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details><summary>Will free access automatically become paid?</summary><p>No. Planned free access lasts three days and ends unless you choose a paid plan. Registration alone does not activate the planned three-day launch trial or create a payment obligation. Existing account access is unchanged.</p></details>
+    <details><summary>When does the introductory rate end?</summary><p>Weekly access is £4.99 for each of the first four paid seven-day periods, then £6.99 per seven days. Monthly access is £14.99 for each of the first three paid months, then £21.99 per month. Monthly costs less than four weekly payments at the corresponding displayed rates. Four weekly payments cover 28 days; a calendar month varies in length. This is a price comparison, not an equal-duration calculation.</p></details>
+    <details><summary>Can I subscribe or pay today?</summary><p>Not yet. These are planned launch prices. You may register in advance, but payment and trial activation will only become available when SKCS announces launch.</p></details>
+    <details><summary>What about cancellation and my rights?</summary><p>When paid subscriptions launch, renewal conditions, cancellation options and applicable charges will be confirmed before any payment is accepted. Your applicable consumer rights are not excluded. Read our Terms and Privacy Policy below.</p></details>
+  </section>
+  <p class="legal-notice">This is a preview of planned pricing, not a live checkout. Applicable taxes, payment terms, renewal conditions and cancellation options will be confirmed before payment is accepted. Your applicable consumer rights are not excluded. Review our existing <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. SKCS provides football analytics only; no wagers are accepted and estimates are not guarantees.</p>
+</main>
 
     <script src="js/config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -536,6 +154,7 @@ function waitForClient() {
 waitForClient();
 const supabaseClient = window.supabaseClient || null;
 let billingStatus = null;
+const PRICING_PREVIEW_ONLY = true;
 
 function showPublicLockNotice() {
   const notice = document.getElementById('publicLockNotice');
@@ -561,7 +180,7 @@ function showPublicLockNotice() {
   }
 
   if (!message) return;
-  notice.innerHTML = `<strong>${message}</strong>`;
+  notice.textContent = message;
   notice.style.display = 'block';
 }
 
@@ -610,7 +229,7 @@ function showElite(){
 async function loadBillingStatus() {
   const banner = document.getElementById('billingBanner');
   try {
-    const backend = window.API_BASE_URL || "https://skcs-sports-edge-skcsai.onrender.com";
+    const backend = window.API_BASE_URL || window.location.origin;
     const res = await fetch(backend + "/api/billing-status");
     billingStatus = await res.json();
 
@@ -635,10 +254,12 @@ async function loadBillingStatus() {
 }
 
 function showPaymentComingSoon(_method = '') {
+  if (PRICING_PREVIEW_ONLY) return;
   window.location.href = 'login.html?action=register&next=payment.html';
 }
 
 async function selectPlan(tierId) {
+  if (PRICING_PREVIEW_ONLY) return;
   const safeTierId = String(tierId || '').trim();
   if (!safeTierId) return;
 
@@ -701,6 +322,24 @@ if (typeof checkSession === 'function') {
   checkSession();
 }
 initSubscriptionPage();
+function bindPricingNavigation() {
+  const backButton = document.getElementById('backButton');
+  if (backButton) backButton.addEventListener('click', goBack);
+  try {
+    const search = new URLSearchParams(window.location.search);
+    if (search.get('locked') !== '1') return;
+    for (const id of ['registerLink', 'loginLink']) {
+      const link = document.getElementById(id);
+      if (!link) continue;
+      const url = new URL(link.href, window.location.origin);
+      url.searchParams.set('locked', '1');
+      if (search.get('message')) url.searchParams.set('message', search.get('message'));
+      link.href = url.pathname + url.search;
+    }
+  } catch (_err) { /* Keep the fixed registration and login routes. */ }
+}
+
+bindPricingNavigation();
 
 window.showCore = showCore;
 window.showElite = showElite;
