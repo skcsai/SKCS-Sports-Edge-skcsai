@@ -14,7 +14,7 @@
           "control-center/"
         ]
       },
-      "asset_count": 66,
+      "asset_count": 68,
       "asset_paths": [
         "control-center/ALI-001_ACCURACY_AND_LOSS_INTELLIGENCE_PROPOSAL.v1.md",
         "control-center/check_control_center.js",
@@ -80,6 +80,8 @@
         "control-center/SEM-GOV-001D-UI3-I7_GOVERNED_FIP_INTAKE_ADAPTER_IMPLEMENTATION_PACKET.v1.md",
         "control-center/SEM-GOV-001D-UI3-I8_DURABLE_INTAKE_EVIDENCE_STORAGE_IMPLEMENTATION_PACKET.v1.md",
         "control-center/SEM-GOV-001D-UI3-I9_PRODUCTION_COMPOSITION_AND_M2M_AUTH_FOUNDATION_PACKET.v1.md",
+        "control-center/SOCCER-GATE-001_1X2_PUBLICATION_FALLBACK_AND_MARKET_CONSISTENCY_CONTRACT.v1.md",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md",
         "control-center/SOCCER-WEB-001_WEBSITE_EVIDENCE_PACKET.v1.md",
         "control-center/SPM-001_UNIFIED_SUBSCRIPTION_MODEL_PROPOSAL.v1.md"
       ]
@@ -303,13 +305,16 @@
       "title": "BACKEND_ADAPTERS_AND_CONFIG",
       "order": 8,
       "rule": {
-        "type": "prefix_any",
-        "values": [
+        "type": "exact_or_prefix",
+        "exact": [
+          "backend/services/primaryMarketPublicationGovernor.js"
+        ],
+        "prefix": [
           "backend/adapters/",
           "backend/config/"
         ]
       },
-      "asset_count": 13,
+      "asset_count": 15,
       "asset_paths": [
         "backend/adapters/f1Adapter.js",
         "backend/adapters/footballAdapter.js",
@@ -318,12 +323,14 @@
         "backend/config/activeSports.js",
         "backend/config/apiEndpoints.js",
         "backend/config/bigBallsLeagueMap.js",
+        "backend/config/footballMarketRegistry.js",
         "backend/config/footballRules.js",
         "backend/config/predictionOutcomes.js",
         "backend/config/soccerDataLeagueMap.js",
         "backend/config/sportRules.js",
         "backend/config/subscriptionMatrix.js",
-        "backend/config/subscriptionPlans.js"
+        "backend/config/subscriptionPlans.js",
+        "backend/services/primaryMarketPublicationGovernor.js"
       ]
     },
     {
@@ -336,7 +343,7 @@
           "backend/services/"
         ]
       },
-      "asset_count": 96,
+      "asset_count": 100,
       "asset_paths": [
         "backend/services/accaBuilder.js",
         "backend/services/accaMathUtils.js",
@@ -387,6 +394,7 @@
         "backend/services/football536Service.js",
         "backend/services/footballH2HExtractor.js",
         "backend/services/footballHighlightsService.js",
+        "backend/services/footballMarketProbabilityEngine.js",
         "backend/services/footballRankExtractor.js",
         "backend/services/footballRiskTierMapper.js",
         "backend/services/freeLivescoreApiExtractor.js",
@@ -405,6 +413,7 @@
         "backend/services/masterRulebookRiskClassification.js",
         "backend/services/metrxFactoryExtractor.js",
         "backend/services/metrxFactoryService.js",
+        "backend/services/nationsLeagueMarketProjection.js",
         "backend/services/normalizerService.js",
         "backend/services/oddsApiPipeline.js",
         "backend/services/oddsBudgetService.js",
@@ -415,6 +424,7 @@
         "backend/services/rateLimitsAnalysis.js",
         "backend/services/reEvaluationEngine.js",
         "backend/services/safeHavenSelector.js",
+        "backend/services/sameMatchOfferEngine.js",
         "backend/services/saveContextData.js",
         "backend/services/saveDirectInsights.js",
         "backend/services/semanticDriftSummaryService.js",
@@ -431,6 +441,7 @@
         "backend/services/thesportsdbPipeline.js",
         "backend/services/tier1BootstrapService.js",
         "backend/services/tier1SchemaProfile.js",
+        "backend/services/timelinePlayerMarketProjection.js",
         "backend/services/unifiedFixturesService.js",
         "backend/services/unifiedPredictionsService.js",
         "backend/services/unifiedRulesService.js"
@@ -743,10 +754,11 @@
           "compose-context-pack.js",
           "populate_sports_data.py",
           "py_verify_thesportsdb_coverage.py",
-          "sxe-fip-lab-001-external-fip-loader.js"
+          "sxe-fip-lab-001-external-fip-loader.js",
+          "soccer-markets-001-build-private-projection.js"
         ]
       },
-      "asset_count": 33,
+      "asset_count": 34,
       "asset_paths": [
         "scripts/backfill-direct1x2-final-fields.js",
         "scripts/backfill-fixture-ids.js",
@@ -778,6 +790,7 @@
         "scripts/py_verify_thesportsdb_coverage.py",
         "scripts/rebuild-canonical-from-api-sports.js",
         "scripts/simple-sync.js",
+        "scripts/soccer-markets-001-build-private-projection.js",
         "scripts/sxe-fip-lab-001-external-fip-loader.js",
         "scripts/sync-bsd-enrichment.js",
         "scripts/sync-ucl-context.js"
@@ -1294,7 +1307,7 @@
           "tests/"
         ]
       },
-      "asset_count": 78,
+      "asset_count": 84,
       "asset_paths": [
         "tests/e2e-001-c2-execution-readiness.test.js",
         "tests/e2e-001d-async-context-cache-containment.test.js",
@@ -1370,6 +1383,12 @@
         "tests/sem-gov-001d-ui3-i7-implementation-packet.test.js",
         "tests/sem-gov-001d-ui3-i8-implementation-packet.test.js",
         "tests/sem-gov-001d-ui3-i9-implementation-packet.test.js",
+        "tests/soccer-gate-001-market-publication-governor.test.js",
+        "tests/soccer-markets-001-nations-league-projection.test.js",
+        "tests/soccer-markets-001-registry-probability.test.js",
+        "tests/soccer-markets-001-same-match-offers.test.js",
+        "tests/soccer-markets-001-timeline-player.test.js",
+        "tests/soccer-markets-001-website-projection.test.js",
         "tests/sxe-fip-lab-001-canonical-validator.test.js",
         "tests/sxe-fip-lab-001-external-fip-loader.test.js",
         "tests/sxe-fip-lab-001-external-marriage.test.js",
@@ -1586,7 +1605,7 @@
           "backend/evidence/"
         ]
       },
-      "asset_count": 57,
+      "asset_count": 62,
       "asset_paths": [
         ".gemini/antigravity/README.md",
         ".gemini/antigravity/workflows/automated-data-sync.toml",
@@ -1601,6 +1620,8 @@
         ".windsurf/workflows/env.md",
         "api/auth/me.js",
         "api/evidence/nations-league.js",
+        "api/markets/football.js",
+        "api/markets/projection-health.js",
         "api/pipeline/run-full.js",
         "dolphin-server/Dockerfile",
         "dolphin-server/README.md",
@@ -1611,6 +1632,8 @@
         "js/supabase-bundle.js",
         "js/supabase-client-src.js",
         "js/supabase-init.js",
+        "lib/footballMarketRegistry.js",
+        "lib/nationsLeagueMarketWebsiteProjection.js",
         "lib/nationsLeagueWebsiteSnapshot.js",
         "local-tools/e2e-001e/app.js",
         "local-tools/e2e-001e/index.html",
@@ -1621,6 +1644,7 @@
         "reports/e2e-001/e2e-001-raw-controlled-marriage-attempts.json",
         "reports/e2e-001/execution-readiness-reconciliation.json",
         "reports/eops-001-a1/stage-a-inventory.json",
+        "reports/eops-001-a2/owner-capacity-192-a2-keyless-proof-scope-20270101.json",
         "reports/esec-001-i2/production-runtime-verification.json",
         "reports/esec-001-i3/production-credential-remediation.json",
         "reports/esec-001-i4/production-secret-provisioning.json",

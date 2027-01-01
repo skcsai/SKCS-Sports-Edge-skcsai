@@ -1,7 +1,7 @@
 # Edge System Runtime Map
 
 Inventory version: 1.0.0
-Inventory SHA-256: f6067e98b02c6ace43bc20b391fca8cf948bd522d112b90da0fe1dc39d6870ef
+Inventory SHA-256: 0e583ea4ecaa1ea9cd7be38f201b1c2110e8a3760383821f7bd86e01e99349dd
 
 > Synchronized review surface for `EDGE_SYSTEM_RUNTIME_INVENTORY.v1.json`.
 > This map is observational and does not declare future Edge architecture or canonical authority.

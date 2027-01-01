@@ -5,8 +5,8 @@
   "source_command": "git ls-files",
   "coverage_policy": "Every tracked repository path must be REGISTERED_ASSET or EXPLICITLY_EXCLUDED. Registration records existence and governance visibility; it does not assert correctness, currency, approval, permanence, consumer presence, or Scout/FIP compatibility.",
   "unclassified_tracked_paths_allowed": false,
-  "tracked_path_count": 1089,
-  "registered_asset_count": 1088,
+  "tracked_path_count": 1109,
+  "registered_asset_count": 1108,
   "explicit_exclusion_count": 1,
   "assets": [
     {
@@ -37261,6 +37261,728 @@
       ],
       "classification_evidence": [
         "Exact source and runtime role reviewed under SOCCER-WEB-001."
+      ]
+    },
+    {
+      "asset_path": "api/markets/football.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "lib/footballMarketRegistry.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Read-only football market catalogue endpoint.",
+      "functional_group": "API_ROUTE",
+      "relationship_tags": [
+        "API",
+        "ROUTE",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 a8c8047d06e054359156abb1dad3937b00d6afb4f13007bf54aed7a14e14c6f8",
+        "Content/source review: Read-only football market catalogue endpoint.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "api/markets/projection-health.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "lib/nationsLeagueMarketWebsiteProjection.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Read-only version/source health endpoint for private market projection.",
+      "functional_group": "API_ROUTE",
+      "relationship_tags": [
+        "API",
+        "ROUTE",
+        "OBSERVABILITY"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 806f0b9c2a5f1242ba3eeb15764a44e0d7761e3a7fad1f634942346d6a42f92b",
+        "Content/source review: Read-only version/source health endpoint for private market projection.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "backend/config/footballMarketRegistry.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "lib/footballMarketRegistry.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Compatibility re-export of the one lib market catalogue; not independent authority.",
+      "functional_group": "GOVERNANCE",
+      "relationship_tags": [
+        "CONFIGURATION",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 50658800859d02c6b84fd54c0b928e7a4bafc8d7b3c634d422fc8d80a406b99c",
+        "Content/source review: Compatibility re-export of the one lib market catalogue; not independent authority.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "backend/services/footballMarketProbabilityEngine.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Probability and scoreline distribution calculations for football market families.",
+      "functional_group": "PREDICTION",
+      "relationship_tags": [
+        "PREDICTION",
+        "GOVERNANCE",
+        "SERVICE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 bc6b9be78e5b6cd678c9dc5a51967ce048fbcda3a68ebbc1a57858d75390e11d",
+        "Content/source review: Probability and scoreline distribution calculations for football market families.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "backend/services/nationsLeagueMarketProjection.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "backend/services/footballMarketProbabilityEngine.js",
+        "backend/services/timelinePlayerMarketProjection.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Converts probability distributions and timeline/player evidence into market projections.",
+      "functional_group": "PREDICTION",
+      "relationship_tags": [
+        "PREDICTION",
+        "SERVICE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 e4efe5e9ca5bf26bbf9ed0f3b24e926fcf40145a9d0967d2d259cd7f214b45b3",
+        "Content/source review: Converts probability distributions and timeline/player evidence into market projections.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "backend/services/primaryMarketPublicationGovernor.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-GATE-001",
+      "governed_by_control_task_id": "SOCCER-GATE-001",
+      "related_assets": [
+        "control-center/SOCCER-GATE-001_1X2_PUBLICATION_FALLBACK_AND_MARKET_CONSISTENCY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [
+        "Canonical repository bytes differ from current deployed Edge image proof; do not infer runtime parity."
+      ],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "1X2 threshold, review band, corroboration and contradiction publication governor.",
+      "functional_group": "GOVERNANCE",
+      "relationship_tags": [
+        "GOVERNANCE",
+        "PREDICTION",
+        "SERVICE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 9fe72967d732649e99728b3f1dee52219d89920efbc5181bab9ddd224b96a2c4",
+        "Content/source review: 1X2 threshold, review band, corroboration and contradiction publication governor.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "backend/services/sameMatchOfferEngine.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Same-match tier, leg count and compatibility/contradiction processing.",
+      "functional_group": "PREDICTION",
+      "relationship_tags": [
+        "PREDICTION",
+        "ACCA",
+        "SERVICE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 ed797d9cdcef3d20efdc18321dbbd4be7f7c5501e14a78b588b196feffc22bb7",
+        "Content/source review: Same-match tier, leg count and compatibility/contradiction processing.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "backend/services/timelinePlayerMarketProjection.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Player/event projection and minimum sample criteria.",
+      "functional_group": "PREDICTION",
+      "relationship_tags": [
+        "PREDICTION",
+        "SERVICE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 2d011d5e39c6f48f5c5a99b4cc47f5066c73ec2e79040e8fce044015e66e1519",
+        "Content/source review: Player/event projection and minimum sample criteria.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "control-center/SOCCER-GATE-001_1X2_PUBLICATION_FALLBACK_AND_MARKET_CONSISTENCY_CONTRACT.v1.md",
+      "asset_type": "CONTROL_CENTER",
+      "asset_role": "CONTROL_GOVERNANCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-GATE-001",
+      "governed_by_control_task_id": "SOCCER-GATE-001",
+      "related_assets": [],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Owner-authorized 1X2 publication, fallback and consistency contract source.",
+      "functional_group": "CONTROL_CENTER",
+      "relationship_tags": [
+        "DOCUMENTATION",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 1a96ef15051d437966c2fcd317796abb84df559e6892368c678fbeb7081a8e0c",
+        "Content/source review: Owner-authorized 1X2 publication, fallback and consistency contract source.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md",
+      "asset_type": "CONTROL_CENTER",
+      "asset_role": "CONTROL_GOVERNANCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Owner-authorized football catalogue and probability semantics contract source.",
+      "functional_group": "CONTROL_CENTER",
+      "relationship_tags": [
+        "DOCUMENTATION",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 408bba330c30f636182d99a2ac570a79b2290f4520e118bdbd98b2f4a73a04a8",
+        "Content/source review: Owner-authorized football catalogue and probability semantics contract source.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "lib/footballMarketRegistry.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Canonical catalogue within source defining customer tab and family identifiers.",
+      "functional_group": "GOVERNANCE",
+      "relationship_tags": [
+        "CONFIGURATION",
+        "GOVERNANCE",
+        "PREDICTION"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 3461675cbe62d129b829e66ee78f5c9809b403e1dcef4b4756897dd3c031d7e4",
+        "Content/source review: Canonical catalogue within source defining customer tab and family identifiers.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "lib/nationsLeagueMarketWebsiteProjection.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "lib/footballMarketRegistry.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Private Blob projection loader, version/hash and customer market view.",
+      "functional_group": "PREDICTION",
+      "relationship_tags": [
+        "API",
+        "PREDICTION",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 364779cf278f060b5810b680d6cfe5c0570cd5150d417dc93845d078d30e050d",
+        "Content/source review: Private Blob projection loader, version/hash and customer market view.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "scripts/soccer-markets-001-build-private-projection.js",
+      "asset_type": "SOURCE_CODE",
+      "asset_role": "APPLICATION_SOURCE",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "backend/services/nationsLeagueMarketProjection.js",
+        "backend/config/footballMarketRegistry.js",
+        "backend/services/sameMatchOfferEngine.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Private projection build utility; do not execute write path.",
+      "functional_group": "SCRIPT_TOOL",
+      "relationship_tags": [
+        "SCRIPT_TOOL",
+        "PREDICTION"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 50630f1b099f557b7dd816e743afb33d540bd2cfbaca5831c5a87020474d2f20",
+        "Content/source review: Private projection build utility; do not execute write path.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "tests/soccer-gate-001-market-publication-governor.test.js",
+      "asset_type": "TEST",
+      "asset_role": "TEST_PROOF",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-GATE-001",
+      "governed_by_control_task_id": "SOCCER-GATE-001",
+      "related_assets": [
+        "backend/services/primaryMarketPublicationGovernor.js",
+        "backend/services/marketIntelligence.js",
+        "backend/services/contradictionGovernance.js",
+        "control-center/SOCCER-GATE-001_1X2_PUBLICATION_FALLBACK_AND_MARKET_CONSISTENCY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Proof tests for publication governor and market consistency.",
+      "functional_group": "TEST_PROOF",
+      "relationship_tags": [
+        "TEST_PROOF",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 4ededcd7863205dc205f78173a28d3eb90637978c0299cf6e24fa1d05c8fd7a2",
+        "Content/source review: Proof tests for publication governor and market consistency.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "tests/soccer-markets-001-nations-league-projection.test.js",
+      "asset_type": "TEST",
+      "asset_role": "TEST_PROOF",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "backend/services/nationsLeagueMarketProjection.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Proof tests for evidence-to-market projection.",
+      "functional_group": "TEST_PROOF",
+      "relationship_tags": [
+        "TEST_PROOF",
+        "PREDICTION"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 6ef40a4f369ec8e668e065652ca5f9c3fe5996f30051689dad1f053f32cf8261",
+        "Content/source review: Proof tests for evidence-to-market projection.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "tests/soccer-markets-001-registry-probability.test.js",
+      "asset_type": "TEST",
+      "asset_role": "TEST_PROOF",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "backend/config/footballMarketRegistry.js",
+        "backend/services/footballMarketProbabilityEngine.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Proof tests for catalogue and probability engine.",
+      "functional_group": "TEST_PROOF",
+      "relationship_tags": [
+        "TEST_PROOF",
+        "PREDICTION"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 efe6841de467b02bfe6f42324bc216d86c89ea291b5a393289975559270c4c51",
+        "Content/source review: Proof tests for catalogue and probability engine.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "tests/soccer-markets-001-same-match-offers.test.js",
+      "asset_type": "TEST",
+      "asset_role": "TEST_PROOF",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "backend/services/sameMatchOfferEngine.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Proof tests for same-match offers and contradictions.",
+      "functional_group": "TEST_PROOF",
+      "relationship_tags": [
+        "TEST_PROOF",
+        "ACCA"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 fecc99b036636c5d74634ea839b62fc8219315a8d7c949b16f7365ac5bfacc08",
+        "Content/source review: Proof tests for same-match offers and contradictions.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "tests/soccer-markets-001-timeline-player.test.js",
+      "asset_type": "TEST",
+      "asset_role": "TEST_PROOF",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "backend/services/timelinePlayerMarketProjection.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Proof tests for player/timeline evidence.",
+      "functional_group": "TEST_PROOF",
+      "relationship_tags": [
+        "TEST_PROOF",
+        "PREDICTION"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 08d5de335cb34af1b18611aef57a1d35b1ae6aa0b4e70cbf66f71a8ac5b8d485",
+        "Content/source review: Proof tests for player/timeline evidence.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "tests/soccer-markets-001-website-projection.test.js",
+      "asset_type": "TEST",
+      "asset_role": "TEST_PROOF",
+      "source_state": "COMMITTED_REPOSITORY",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "SOCCER-MARKETS-001",
+      "governed_by_control_task_id": "SOCCER-MARKETS-001",
+      "related_assets": [
+        "lib/nationsLeagueMarketWebsiteProjection.js",
+        "control-center/SOCCER-MARKETS-001_COMPLETE_FOOTBALL_MARKET_CATALOGUE_AND_PROBABILITY_CONTRACT.v1.md"
+      ],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Compare exact committed source with actual native image/consumer wiring, and independently verify the associated project proof without granting runtime or publication authority.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Proof tests for website projection and evidence binding.",
+      "functional_group": "TEST_PROOF",
+      "relationship_tags": [
+        "TEST_PROOF",
+        "API"
+      ],
+      "classification_evidence": [
+        "Exact committed SHA-256 1521691f48edf078712ff5af41f66143812d50e80af9f749378f32cf2ae190f9",
+        "Content/source review: Proof tests for website projection and evidence binding.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
+      ]
+    },
+    {
+      "asset_path": "reports/eops-001-a2/owner-capacity-192-a2-keyless-proof-scope-20270101.json",
+      "asset_type": "OTHER",
+      "asset_role": "CONTROL_AUDIT",
+      "source_state": "PRE_EXISTING_UNTRACKED",
+      "authority_class": "UNKNOWN",
+      "current_state": "UNKNOWN",
+      "owner_project_id": "EOPS-001-A2",
+      "governed_by_control_task_id": "EOPS-001-A2",
+      "related_assets": [],
+      "related_tables": [],
+      "related_functions": [],
+      "runtime_consumers": [],
+      "runtime_dependencies": [],
+      "database_objects": [],
+      "deployment_surface": [],
+      "goes_somewhere": "UNKNOWN",
+      "known_conflicts": [],
+      "validation_status": "REGISTERED",
+      "next_validation": "Verify exact native hosted runtime evidence, test authority and receipt independently before any launch; do not change saved template or production cap.",
+      "notes": "Owner approved metadata-only registration on 1 Jan 2027 (Sentinel_a90e650e4be88191a8ab615dcbf141d6). No runtime, test, checker, release or provider modification. Static imports are reference evidence only; authority remains UNKNOWN.",
+      "purpose_description": "Non-executable exact bounded capacity rehearsal scope receipt; not launch authority.",
+      "functional_group": "DEPLOYMENT_OPERATIONS",
+      "relationship_tags": [
+        "AUDIT",
+        "DEPLOYMENT",
+        "GOVERNANCE"
+      ],
+      "classification_evidence": [
+        "Exact staged SHA-256 9b2dec4127374486b18e420cd0f8564eb1b8e745b0c3912eed38e0dc59fa2cee",
+        "Content/source review: Non-executable exact bounded capacity rehearsal scope receipt; not launch authority.",
+        "Related source imports are not proof of deployed reachability; native authority candidate-role detector returned none."
       ]
     }
   ],
